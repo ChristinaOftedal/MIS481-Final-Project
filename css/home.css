@@ -518,6 +518,41 @@ h3 {
 
 
 
+/* ================= CTA BAND ================= */
+
+.cta-band {
+    background: var(--maroon);
+    padding: 4.5rem 0;
+    color: var(--white);
+}
+
+/* Text left, button right, vertically centered */
+.cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+}
+
+.eyebrow-light {
+    color: #f1c9cc;
+    margin-bottom: .5rem;
+}
+
+/* soft pink label on maroon */
+
+.cta-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.btn-lg {
+    padding: 1.2rem 2.25rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+
+
 /* Media Queries */
 
 
@@ -659,5 +694,23 @@ h3 {
 
     .service-card {
         padding: 2rem;
+    }
+}
+
+
+/* CTA Band Responsiveness */
+@media (max-width: 700px) {
+    .cta-band {
+        padding: 3.5rem 0;
+    }
+
+    .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-inner .btn {
+        width: 100%;
+        text-align: center;
     }
 }
