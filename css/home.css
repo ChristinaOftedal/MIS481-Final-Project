@@ -194,6 +194,109 @@ h3 {
     border-radius: 2px;
 }
 
+
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    /* lets the overlay + badge sit on top */
+    min-height: calc(100vh - 84px);
+    /* fill the screen minus the nav height */
+    display: flex;
+    align-items: center;
+    /* vertically center the text */
+    background: url("../images/hero.jpg") center / cover no-repeat;
+    /* ../ = go up out of the css folder to find images/ */
+    /* cover = scale the photo to fill the area without stretching */
+}
+
+/* Navy-to-transparent gradient: dark on the left (behind text), lighter on the right */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* cover the whole hero */
+    background: linear-gradient(90deg, rgba(21, 36, 64, .92) 0%, rgba(21, 36, 64, .65) 50%, rgba(21, 36, 64, .25) 100%);
+}
+
+.hero-content {
+    position: relative;
+    /* sits above the overlay */
+    padding: 4rem 3rem;
+    max-width: 900px;
+    color: var(--white);
+}
+
+/* Small spaced-out yellow label (reused in later sections) */
+.eyebrow {
+    color: var(--yellow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .9rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    /* clamp(min, preferred, max) = text shrinks on small screens */
+    line-height: .95;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+    color: var(--yellow);
+}
+
+/* "Brickyard Cages." in yellow */
+
+.hero-text {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    color: #e6e9ef;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* wrap = stack if no room */
+
+/* New button styles */
+.btn-maroon {
+    background: var(--maroon);
+    color: var(--white);
+}
+
+.btn-outline {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+/* Yellow tag pinned to the bottom-right corner */
+.hero-badge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    padding: 1.5rem 3rem;
+}
+
+
+
 /* Need to work on Nav Responsive begins to break down around 830px */
 
 /* ---------- DESKTOP ONLY: links centered, button pushed right ---------- */
@@ -269,5 +372,28 @@ h3 {
     .site-nav a.btn {
         margin-top: 1rem;
         text-align: center;
+    }
+}
+
+
+/* Hero section responsiveness */
+/* ---------- PHONE ---------- */
+@media (max-width: 600px) {
+    .hero-content {
+        padding: 3rem 1.25rem 6rem;
+    }
+
+    /* extra bottom room for the badge */
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* full-width buttons */
+    .hero-badge {
+        left: 0;
+        text-align: center;
+        padding: 1rem;
+        font-size: .7rem;
     }
 }
