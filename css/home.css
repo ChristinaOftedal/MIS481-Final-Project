@@ -424,6 +424,102 @@ h3 {
 }
 
 
+/* ================= SERVICES ================= */
+
+.services {
+    background: var(--cream);
+    padding: 7rem 0;
+}
+
+/* Centered heading block */
+.section-head {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.section-head .lead {
+    margin-bottom: 0;
+}
+
+/* 3 equal columns */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid #e6e3dd;
+    border-radius: 14px;
+    padding: 2.5rem;
+    transition: transform .25s, box-shadow .25s;
+    /* smooth hover animation */
+}
+
+/* Hover: card lifts up with a shadow */
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(21, 36, 64, .1);
+}
+
+/* Icon on the left, number on the right */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    /* center the icon in the box */
+    background: #f6e9ea;
+    /* light pink */
+    color: var(--maroon);
+    border-radius: 10px;
+    font-size: 1.75rem;
+}
+
+.card-num {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    line-height: 1;
+    color: #ebe8e2;
+    /* very faint gray */
+}
+
+.service-card h3 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.card-link {
+    color: var(--maroon);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .9rem;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+
+
+/* Media Queries */
+
 
 /* Need to work on Nav Responsive begins to break down around 830px */
 
@@ -545,5 +641,23 @@ h3 {
 
     .hours-head h3 {
         font-size: 1.5rem;
+    }
+}
+
+/* Services Section Responsiveness */
+
+@media (max-width: 900px) {
+    .services {
+        padding: 4rem 0;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .service-card {
+        padding: 2rem;
     }
 }
