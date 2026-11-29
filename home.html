@@ -14,7 +14,40 @@
 
 <body>
 
-  <!-- 1. NAV BAR goes here -->
+
+  <!-- ===== NAV BAR ===== -->
+
+  <header class="site-header">
+
+    <div class="container nav-inner">
+
+      <!-- LOGO: yellow ring + name. Clicking it goes back home -->
+      <a href="home.html" class="logo">
+        <span class="logo-ring"></span>
+        <span class="logo-text">
+          <strong>BRICKYARD</strong>
+          <small>CAGES · SAN DIEGO</small>
+        </span>
+      </a>
+
+      <!-- HAMBURGER BUTTON: only visible on phones/tablets (CSS hides it on desktop).
+         aria-label and aria-expanded help screen readers. -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span> <!-- the 3 lines -->
+      </button>
+
+      <!-- NAV LINKS: one link per page on the site -->
+      <nav class="site-nav" id="site-nav">
+        <a href="home.html" class="active">Home</a> <!-- "active" = current page, gets the yellow underline -->
+        <a href="about.html">The Dugout</a>
+        <a href="services.html">Lessons &amp; Camps</a>
+        <a href="contact.html">Contact</a>
+        <a href="shop.html">Pro Shop</a>
+        <a href="book.html" class="btn btn-yellow nav-cta">Book a Cage</a> <!-- yellow button on the right -->
+      </nav>
+
+    </div>
+  </header>
 
   <main>
     <!-- 2. HERO -->
