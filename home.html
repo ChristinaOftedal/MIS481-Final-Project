@@ -88,7 +88,54 @@
 
 
 
-    <!-- 3. WHO WE ARE + HOURS -->
+
+
+
+    <!-- ===== WHO WE ARE + HOURS ===== -->
+    <section class="about-hours">
+      <!-- Two columns: text on the left, hours card on the right -->
+      <div class="container about-grid">
+
+        <!-- LEFT: intro text -->
+        <div class="about-text">
+          <p class="eyebrow eyebrow-maroon">Who We Are</p>
+          <h2 class="section-title">A Place to Put in the Work.</h2>
+          <p class="lead">
+            No gimmicks. Just quality reps, great coaching, and a community that loves the game.
+            From first swings to varsity seasons, Brickyard is where San Diego hitters get better.
+          </p>
+          <!-- Two small checkmark highlights -->
+          <ul class="checks">
+            <li>Locally owned</li>
+            <li>All skill levels</li>
+          </ul>
+        </div>
+
+        <!-- RIGHT: hours card -->
+        <div class="hours-card">
+          <div class="hours-head">
+            <h3>🕒 Today's Hours</h3>
+            <!-- JS fills in "Open Now" or "Closed" and the color -->
+            <span class="status" id="open-status">Open Now</span>
+          </div>
+
+          <!-- data-day = day number JS uses (0 = Sunday ... 6 = Saturday) -->
+          <ul class="hours-list" id="hours-list">
+            <li data-day="1"><span>Monday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="2"><span>Tuesday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="3"><span>Wednesday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="4"><span>Thursday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="5"><span>Friday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="6"><span>Saturday</span><strong>9:00 AM – 7:00 PM</strong></li>
+            <li data-day="0"><span>Sunday</span><strong>9:00 AM – 7:00 PM</strong></li>
+          </ul>
+
+          <a href="contact.html" class="btn btn-navy btn-block">Plan Your Visit →</a>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 4. SERVICES CARDS -->
     <!-- 5. CTA BAND -->
   </main>
