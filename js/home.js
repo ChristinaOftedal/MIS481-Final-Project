@@ -51,3 +51,8 @@ if (hourNow >= open && hourNow < close) {
     statusEl.textContent = "Closed";
     statusEl.classList.add("closed");
 }
+
+
+// ===== FOOTER YEAR =====
+// Fills in the current year automatically so the © never goes out of date
+document.getElementById("year").textContent = new Date().getFullYear();

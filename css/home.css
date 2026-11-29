@@ -552,6 +552,87 @@ h3 {
 }
 
 
+/* ================= FOOTER ================= */
+
+.site-footer {
+    background: var(--navy);
+    color: #b8c0d0;
+    padding: 5rem 0 2rem;
+}
+
+/* 4 columns; first one is wider for the logo */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    /* thin divider line */
+}
+
+.footer-tag {
+    margin: 1.5rem 0;
+}
+
+/* Square outline social buttons */
+.socials {
+    display: flex;
+    gap: .75rem;
+}
+
+.socials a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    transition: border-color .2s;
+}
+
+.socials a:hover {
+    border-color: var(--yellow);
+}
+
+/* Yellow column headings */
+.site-footer h4 {
+    font-family: var(--font-heading);
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-list li {
+    margin-bottom: .9rem;
+}
+
+.footer-list a:hover {
+    color: var(--yellow);
+}
+
+/* Bottom bar: 3 items spread across */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.disclaimer {
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: center;
+    max-width: 480px;
+    opacity: .8;
+}
+
+
 
 /* Media Queries */
 
@@ -711,6 +792,33 @@ h3 {
 
     .cta-inner .btn {
         width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* Footer Responsiveness */
+
+/* ---------- Tablet: 2x2 columns ---------- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Phone: 1 column, stacked bottom bar ---------- */
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 3.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
         text-align: center;
     }
 }
