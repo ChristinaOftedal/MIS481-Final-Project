@@ -639,6 +639,34 @@ h3 {
 
 /* Need to work on Nav Responsive begins to break down around 830px */
 
+/* ===== NAV media queries ===== */
+
+/* Nav large desktops */
+@media (min-width: 1800px) {
+    .site-header .nav-inner {
+        padding: 1.5rem 5rem;
+        gap: 3rem;
+        /* background-color: red; */
+    }
+
+    .site-nav {
+        flex: 1;
+        justify-content: center;
+        gap: 3rem;
+    }
+
+    .site-nav a {
+        font-size: 1.4rem;
+        white-space: nowrap;
+    }
+
+    .nav-cta {
+        font-size: 1.3rem;
+        padding: 1rem 2rem;
+        white-space: nowrap;
+    }
+}
+
 /* ---------- DESKTOP ONLY: links centered, button pushed right ---------- */
 
 @media (min-width: 901px) {
@@ -672,7 +700,7 @@ h3 {
 
 
 /* ---------- TABLET & PHONE: collapse into a dropdown ---------- */
-@media (max-width: 900px) {
+@media (max-width: 800px) {
     .menu-toggle {
         display: block;
     }
