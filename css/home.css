@@ -788,6 +788,36 @@ h3 {
 
 /* Who We Are + hours responsiveness */
 
+/* ---------- Who We Are LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .about-hours {
+        padding: 8rem 0;
+    }
+
+    .about-grid {
+        width: min(100% - 5rem, 1900px);
+        gap: 6rem;
+    }
+
+    .about-grid h2 {
+        font-size: 5rem;
+    }
+
+    .about-grid p {
+        font-size: 1.35rem;
+    }
+
+    .hours-card {
+        padding: 3rem;
+    }
+
+    .hours-head h3 {
+        font-size: 2.25rem;
+    }
+}
+
+
+
 @media (max-width: 900px) {
     .about-hours {
         padding: 4rem 0;
