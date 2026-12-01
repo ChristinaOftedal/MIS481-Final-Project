@@ -936,6 +936,41 @@ h3 {
 
 /* Footer Responsiveness */
 
+
+
+
+/* ---------- Footer LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .site-footer {
+        padding-top: 6rem;
+    }
+
+    .footer-grid,
+    .footer-bottom {
+        max-width: 1900px;
+        width: calc(100% - 5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-grid {
+        gap: 5rem;
+    }
+
+    .footer-grid h4 {
+        font-size: 1.6rem;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        font-size: 1rem;
+    }
+}
+
 /* ---------- Tablet: 2x2 columns ---------- */
 @media (max-width: 900px) {
     .footer-grid {
