@@ -667,40 +667,29 @@ h3 {
     }
 }
 
-/* ---------- DESKTOP ONLY: links centered, button pushed right ---------- */
 
-@media (min-width: 901px) {
-    .site-header .nav-inner {
-        position: relative;
-    }
-
-    /* Make the nav layer cover the full bar, then center the links inside it */
+/* Nav desktop: logo left, links centered, button far right */
+@media (min-width: 1281px) {
     .site-nav {
-        position: absolute;
-        inset: 0;
-        /* stretch to all 4 edges of the bar */
-        justify-content: center;
-        /* links in the middle of the screen */
-        pointer-events: none;
-        /* let clicks pass through to the logo underneath */
+        flex: 1;
     }
 
-    .site-nav a {
-        pointer-events: auto;
+    /* empty space before Home pushes links toward the middle */
+    .site-nav a:first-child {
+        margin-left: auto;
     }
 
-    /* but links stay clickable */
-
-    /* Pin the button to the right edge of the bar */
+    /* empty space before the button pushes it to the right edge */
     .nav-cta {
-        position: absolute;
-        right: 3rem;
+        margin-left: auto;
     }
 }
 
 
+
+
 /* ---------- TABLET & PHONE: collapse into a dropdown ---------- */
-@media (max-width: 800px) {
+@media (max-width: 1280px) {
     .menu-toggle {
         display: block;
     }
