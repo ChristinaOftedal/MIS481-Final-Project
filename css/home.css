@@ -734,8 +734,39 @@ h3 {
 
 
 /* Hero section responsiveness */
+
+
+/* ---------- Hero LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+
+    /* pull the text in from the left edge */
+    .hero-content {
+        padding-left: 8rem;
+        max-width: 1100px;
+    }
+
+    .hero h1 {
+        font-size: 9rem;
+    }
+
+    .hero p {
+        font-size: 1.6rem;
+        max-width: 800px;
+    }
+
+    .hero-buttons .btn {
+        font-size: 1.15rem;
+        padding: 1.1rem 2.2rem;
+    }
+
+    .hero-badge {
+        font-size: 1rem;
+        padding: 1.5rem 3rem;
+    }
+}
+
 /* ---------- PHONE ---------- */
-@media (max-width: 600px) {
+@media (max-width: 800px) {
     .hero-content {
         padding: 3rem 1.25rem 6rem;
     }
