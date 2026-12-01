@@ -840,6 +840,37 @@ h3 {
 
 /* Services Section Responsiveness */
 
+
+
+/* ---------- Services LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .services {
+        padding: 8rem 0;
+    }
+
+    .card-grid {
+        max-width: 1600px;
+        margin: 0 auto;
+        gap: 6rem;
+    }
+
+    .service-card {
+        padding: 3.5rem;
+    }
+
+    .service-card h3 {
+        font-size: 2.6rem;
+    }
+
+    .service-card p {
+        font-size: 1.25rem;
+    }
+
+    .services h2 {
+        font-size: 5rem;
+    }
+}
+
 @media (max-width: 900px) {
     .services {
         padding: 4rem 0;
