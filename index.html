@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Overview | Brickyard Cages Redesign</title>
   <!-- TODO (Role 1 (Project manager)): rewrite this description in your own words (one sentence, under 160 characters) -->
-  <meta name="description" content="MIS 481 Project 2: an academic redesign concept of The Brickyard Cages website in San Diego.">
+   <meta name="description" content="MIS 481 team project: our redesign of The Brickyard Cages website, a San Diego indoor batting cage and training facility.">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
@@ -44,53 +44,129 @@
   </header>
 
   <main>
-    <!-- PAGE BANNER: navy .page-hero (Role 3 styles it in SHARED) -->
+    <!-- ===== PAGE BANNER ===== -->
     <section class="page-hero">
       <div class="container">
-        <!-- TODO: add a small .eyebrow label above the title -->
+        <span class="eyebrow">MIS 481 &middot; Project 2</span>
         <h1>Brickyard Cages Website Redesign</h1>
-        <!-- TODO: one or two sentences: what the business is (indoor baseball/softball batting cages in San Diego) and what this project is -->
+        <p>The Brickyard Cages is an indoor baseball and softball batting cage and training facility in San Diego. Our team studied its current website and built a redesign that fixes five real problems.</p>
       </div>
     </section>
-    <!-- ===== SECTION: Before and after ===== -->
+
+    <!-- ===== BEFORE AND AFTER ===== -->
     <section class="section" id="compare">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading
-             - Card 1: the original website - one sentence + link to https://www.brickyardcages.com/ (opens in a new tab)
-             - Card 2: our redesign - one sentence + a .btn-primary link to home.html
-        -->
+        <span class="eyebrow">Before and after</span>
+        <h2 class="section-title">Compare the two sites</h2>
+        <div class="compare-grid">
+          <article class="card">
+            <h3>Original website</h3>
+            <p>The business's current site, which we reviewed on Nov 12, 2026.</p>
+            <a class="text-link" href="https://www.brickyardcages.com/" target="_blank" rel="noopener">Visit brickyardcages.com &rarr;</a>
+          </article>
+          <article class="card card-redesign">
+            <h3>Our redesign</h3>
+            <p>Six connected pages built with HTML, CSS and JavaScript.</p>
+            <a class="btn btn-blue" href="home.html">View the redesign</a>
+          </article>
+        </div>
       </div>
     </section>
-    <!-- ===== SECTION: Problems and our fixes ===== -->
+
+    <!-- ===== PROBLEMS AND OUR FIXES ===== -->
     <section class="section section-light" id="problems">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading
-             - At least 3 problems (we have 5 - see the table in the team doc)
-             - For each: the problem, why it matters, and how our redesign fixes it
-             - Write it in your own words; a list of .card items works well
-        -->
+        <span class="eyebrow">What we fixed</span>
+        <h2 class="section-title">Five problems, five fixes</h2>
+        <div class="problem-list">
+          <article class="card problem-card">
+            <span class="problem-number">01</span>
+            <h3>No online booking, hidden prices</h3>
+            <p><strong>The problem:</strong> The only way to book is to call and prepay. Cage rates aren't on the homepage, and the phone number isn't tap-to-call.</p>
+            <p><strong>Why it matters:</strong> Parents can't book after hours or compare prices, so they may go to a competitor.</p>
+            <p><strong>Our fix:</strong> An online booking flow, prices on every service, a price calculator, and tap-to-call links.</p>
+          </article>
+          <article class="card problem-card">
+            <span class="problem-number">02</span>
+            <h3>Confusing camp information</h3>
+            <p><strong>The problem:</strong> Camp details are a block of text that contradicts itself, with a camp scheduled on Thanksgiving Day when the facility is closed.</p>
+            <p><strong>Why it matters:</strong> Customers can't trust the dates or prices, so they call to ask or give up.</p>
+            <p><strong>Our fix:</strong> Camp cards built from one data list, so dates can't contradict each other, plus a filter by age and month.</p>
+          </article>
+          <article class="card problem-card">
+            <span class="problem-number">03</span>
+            <h3>Poor mobile use and accessibility</h3>
+            <p><strong>The problem:</strong> Zoom is turned off on phones, no image has alt text, and the video has no title.</p>
+            <p><strong>Why it matters:</strong> Visitors with low vision or screen readers can't use the site.</p>
+            <p><strong>Our fix:</strong> Zoom allowed, alt text on every image, labeled form fields, and a mobile-friendly layout.</p>
+          </article>
+          <article class="card problem-card">
+            <span class="problem-number">04</span>
+            <h3>Weak search and page structure</h3>
+            <p><strong>The problem:</strong> The page description is blank, and the "Contact Us" heading appears twice.</p>
+            <p><strong>Why it matters:</strong> Search engines and screen readers get a messy, confusing outline of the page.</p>
+            <p><strong>Our fix:</strong> A unique title and description on every page, one main heading per page, and headings in order.</p>
+          </article>
+          <article class="card problem-card">
+            <span class="problem-number">05</span>
+            <h3>Site looks outdated</h3>
+            <p><strong>The problem:</strong> The footer still says &copy; 2012&ndash;2021, and an old logo file is still on the page.</p>
+            <p><strong>Why it matters:</strong> Visitors may think the business is inactive.</p>
+            <p><strong>Our fix:</strong> A consistent new style and a copyright year that updates itself.</p>
+          </article>
+        </div>
       </div>
     </section>
-    <!-- ===== SECTION: Main technology enhancement and features ===== -->
+
+    <!-- ===== MAIN TECHNOLOGY ENHANCEMENT ===== -->
     <section class="section" id="enhancement">
-      <div class="container">
-        <!-- TODO:
-             - <h2> heading: Online booking flow
-             - 2-3 sentences: what it does and that it runs in demo mode (nothing sent, no payment)
-             - List every interactive feature and which page it's on: booking flow, price calculator,
-             -   camp filter, FAQ accordion, Pro Shop filter + cart counter, mobile menu
-        -->
+      <div class="container enhancement-grid">
+        <div>
+          <span class="eyebrow">Main technology enhancement</span>
+          <h2 class="section-title">Online booking flow</h2>
+          <p>Visitors can request a cage, lesson or camp spot from the Book &amp; Contact page instead of calling to prepay. The form checks their details and shows a confirmation. It runs in demo mode, so no data is sent and no payment is taken.</p>
+        </div>
+        <article class="card">
+          <h3>Interactive features</h3>
+          <ul class="feature-list">
+            <li><strong>Online booking flow</strong> &ndash; Book &amp; Contact</li>
+            <li><strong>Price calculator</strong> &ndash; Lessons &amp; Camps</li>
+            <li><strong>Camp filter by age and month</strong> &ndash; Lessons &amp; Camps</li>
+            <li><strong>FAQ accordion</strong> &ndash; The Dugout</li>
+            <li><strong>Product filter and cart counter</strong> &ndash; Pro Shop</li>
+            <li><strong>Mobile menu</strong> &ndash; every page</li>
+          </ul>
+        </article>
       </div>
     </section>
-    <!-- ===== SECTION: Our team ===== -->
+
+    <!-- ===== OUR TEAM ===== -->
     <section class="section section-light" id="team">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading
-             - One card per teammate: name + role (all 5 of us)
-        -->
+        <span class="eyebrow">Our team</span>
+        <h2 class="section-title">Who built it</h2>
+        <div class="team-grid">
+          <article class="card team-card">
+            <h3>Christina Oftedal</h3>
+            <p>Project manager &amp; GitHub coordinator</p>
+          </article>
+          <article class="card team-card">
+            <h3>Ahmed Abdi</h3>
+            <p>Business analyst &amp; UX researcher</p>
+          </article>
+          <article class="card team-card">
+            <h3>Jordan</h3>
+            <p>UX/UI designer</p>
+          </article>
+          <article class="card team-card">
+            <h3>Owen</h3>
+            <p>Front-end developer</p>
+          </article>
+          <article class="card team-card">
+            <h3>Brennan</h3>
+            <p>Content, AI &amp; quality specialist</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
