@@ -2,29 +2,436 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Allows zoom (fixes problem 3). Don't add user-scalable=no. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book &amp; Contact | Brickyard Cages Redesign</title>
-  <!-- TODO (Role 5 (Content, AI &amp; quality specialist)): rewrite this description in your own words (one sentence, under 160 characters) -->
-  <meta name="description" content="Request a batting cage, lesson or camp spot online, or call Brickyard Cages at (619) 299-0282.">
+  <meta name="description" content="Request a batting cage, lesson, camp, or team training time through our demo booking form or contact Brickyard Cages directly.">
   <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <!--
-    PAGE OWNER: Role 5 (Content, AI &amp; quality specialist)
-    Home of the ONLINE BOOKING FLOW - our main technology enhancement (fixes problem 1).
-    Rules: one <h1> per page, then <h2>/<h3> in order. Real alt text on every image.
-    Use the shared classes and reserved IDs from the team doc. Look at the Figma design for the layout.
-  -->
 
-  <!-- ===== SHARED HEADER (done) - identical on every page. Only Role 1 changes it,
-       on every page at once. The "active" class marks the current page. ===== -->
+  <style>
+    /* ===== BOOK PAGE HERO ===== */
+
+    .book-page-hero {
+      padding: 72px 0;
+      background: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .book-page-hero .eyebrow {
+      margin-bottom: var(--space-sm);
+      color: var(--color-baby-blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .book-page-hero h1 {
+      margin-bottom: var(--space-md);
+      color: var(--color-white);
+      font-size: clamp(42px, 6vw, 68px);
+      text-transform: uppercase;
+    }
+
+    .book-page-intro {
+      max-width: 680px;
+      color: #d7dde6;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+
+    /* ===== BOOKING SECTION ===== */
+
+    .booking-section {
+      padding: 96px 0;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+
+    /* ===== EYEBROWS USED ON BOOK PAGE ===== */
+
+    .booking-section .eyebrow,
+    .location-section .eyebrow,
+    .booking-card .eyebrow {
+      margin-bottom: var(--space-sm);
+      color: var(--color-maroon);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+
+    /* ===== CONTACT COLUMN ===== */
+
+    .booking-contact h2 {
+      margin-bottom: var(--space-md);
+      color: var(--color-navy);
+      font-size: 36px;
+      text-transform: uppercase;
+    }
+
+    .booking-contact > p:not(.eyebrow) {
+      margin-bottom: var(--space-lg);
+      color: var(--color-gray);
+      line-height: 1.7;
+    }
+
+    .booking-phone {
+      display: inline-block;
+      margin-bottom: 32px;
+      color: var(--color-maroon);
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+    }
+
+    .booking-phone:hover {
+      color: var(--color-maroon-dark);
+      text-decoration: underline;
+    }
+
+    .booking-phone:focus-visible {
+      outline: 3px solid var(--color-baby-blue);
+      outline-offset: 4px;
+    }
+
+    .booking-hours {
+      padding-top: 24px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .booking-hours h3 {
+      margin-bottom: 14px;
+      color: var(--color-navy);
+      font-size: 22px;
+    }
+
+    .booking-hours p {
+      margin-bottom: 8px;
+      color: var(--color-gray);
+    }
+
+
+    /* ===== BOOKING CARD ===== */
+
+    .booking-card {
+      padding: 40px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      background: var(--color-white);
+      box-shadow: 0 14px 40px rgba(15, 35, 64, 0.09);
+    }
+
+    .booking-card > h2 {
+      margin-bottom: 12px;
+      color: var(--color-navy);
+      font-size: 34px;
+      text-transform: uppercase;
+    }
+
+    .booking-description {
+      margin-bottom: 24px;
+      color: var(--color-gray);
+    }
+
+
+    /* ===== DEMO NOTICE ===== */
+
+    .booking-demo-note {
+      margin-bottom: 32px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--color-maroon);
+      border-radius: 4px;
+      background: var(--color-baby-blue-light);
+      color: var(--color-navy);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+
+    /* ===== FORM ===== */
+
+    #booking-form .form-group {
+      margin-bottom: 22px;
+    }
+
+    #booking-form label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--color-navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .optional-label {
+      color: var(--color-gray);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    #booking-form input,
+    #booking-form select {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #aebdca;
+      border-radius: 6px;
+      background: var(--color-white);
+      color: var(--color-black);
+    }
+
+    #booking-form input:hover,
+    #booking-form select:hover {
+      border-color: var(--color-navy);
+    }
+
+    #booking-form input:focus,
+    #booking-form select:focus {
+      border-color: var(--color-navy);
+      outline: 3px solid rgba(137, 207, 240, 0.45);
+      outline-offset: 1px;
+    }
+
+    #booking-form input[aria-invalid="true"],
+    #booking-form select[aria-invalid="true"] {
+      border-color: var(--color-maroon);
+    }
+
+    #booking-form input[aria-invalid="true"]:focus,
+    #booking-form select[aria-invalid="true"]:focus {
+      outline-color: rgba(122, 31, 43, 0.25);
+    }
+
+    .form-error {
+      display: block;
+      min-height: 20px;
+      margin-top: 5px;
+      color: var(--color-maroon);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .booking-date-time {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .booking-submit {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+
+    /* ===== HIDDEN STATE FOR BOOKING FLOW ===== */
+
+    /*
+      booking.js requires a hidden class.
+
+      These selectors are scoped only to the booking page so Role 5
+      does not need to change the shared .hidden helper owned elsewhere.
+    */
+
+    #booking-form.hidden,
+    #booking-confirmation.hidden {
+      display: none;
+    }
+
+
+    /* ===== CONFIRMATION ===== */
+
+    .booking-confirmation {
+      padding: 28px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      background: var(--color-baby-blue-light);
+      text-align: center;
+    }
+
+    .booking-confirmation-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-navy);
+      color: var(--color-white);
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .booking-confirmation h2 {
+      margin-bottom: 12px;
+      color: var(--color-navy);
+      font-size: 30px;
+      text-transform: uppercase;
+    }
+
+    .booking-confirmation-message {
+      margin-bottom: 12px;
+      color: var(--color-black);
+      line-height: 1.7;
+    }
+
+    .booking-confirmation-note {
+      margin-bottom: 24px;
+      color: var(--color-gray);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+
+    /* ===== LOCATION ===== */
+
+    .location-section {
+      padding: 96px 0;
+      background: var(--color-baby-blue-light);
+    }
+
+    .location-heading {
+      margin-bottom: 32px;
+    }
+
+    .location-heading h2 {
+      color: var(--color-navy);
+      font-size: 40px;
+      text-transform: uppercase;
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.7fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .location-map {
+      overflow: hidden;
+      min-height: 420px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      background: var(--color-white);
+    }
+
+    .location-map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+    }
+
+    .location-info {
+      padding: 32px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      background: var(--color-white);
+    }
+
+    .location-info > h3 {
+      margin-bottom: 14px;
+      color: var(--color-navy);
+      font-size: 26px;
+    }
+
+    .location-info address {
+      margin-bottom: 28px;
+      color: var(--color-gray);
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    .location-hours {
+      margin-bottom: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .location-hours h3 {
+      margin-bottom: 12px;
+      color: var(--color-navy);
+      font-size: 20px;
+    }
+
+    .location-hours p {
+      margin-bottom: 7px;
+      color: var(--color-gray);
+    }
+
+
+    /* ===== BOOK PAGE RESPONSIVE STYLES ===== */
+
+    @media (max-width: 900px) {
+
+      .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .location-map,
+      .location-map iframe {
+        min-height: 360px;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+
+      .book-page-hero {
+        padding: 56px 0;
+      }
+
+      .booking-section,
+      .location-section {
+        padding: 64px 0;
+      }
+
+      .booking-card {
+        padding: 24px;
+      }
+
+      .booking-date-time {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .booking-phone {
+        font-size: 30px;
+      }
+
+      .location-map,
+      .location-map iframe {
+        min-height: 300px;
+      }
+
+      .location-info {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== SHARED HEADER ===== -->
   <header class="site-header">
     <div class="nav-inner">
       <a href="home.html" class="logo" aria-label="Brickyard Cages redesign home">
         <b>BRICKYARD</b>
         <small>CAGES &middot; SAN DIEGO</small>
       </a>
+
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="index.html" class="nav-link">Project</a>
         <a href="home.html" class="nav-link">Home</a>
@@ -33,70 +440,177 @@
         <a href="shop.html" class="nav-link">Pro Shop</a>
         <a href="book.html" class="nav-link active" aria-current="page">Book &amp; Contact</a>
       </nav>
+
       <div class="nav-actions">
         <a href="book.html?service=cage" class="btn btn-blue">Book a Cage</a>
-        <!-- Hidden until Role 3 builds the mobile menu (styles.css NAV TODO + main.js step 2) -->
         <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- PAGE BANNER: navy .page-hero (Role 3 styles it in SHARED) -->
-    <section class="page-hero">
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero book-page-hero">
       <div class="container">
-        <!-- TODO: add a small .eyebrow label above the title -->
+        <p class="eyebrow">Reserve Your Time</p>
         <h1>Book &amp; Contact</h1>
-        <!-- TODO: one-sentence intro, e.g. request a cage, lesson or camp spot online or give us a call -->
+        <p class="book-page-intro">Request a cage, lesson, camp spot, or team training session online, or give us a call for more information.</p>
       </div>
     </section>
-    <!-- ===== SECTION: Contact info + booking form ===== -->
-    <section class="section" id="booking">
-      <div class="container">
-        <!-- TODO:
-             - Left column: <h2>, big tap-to-call link <a href="tel:+16192990282">, and when to call (hours)
-             - Right column: a .card containing the form:
-             -   <form id="booking-form" novalidate>
-             -   Note at the top: "Demo only - no real booking or payment is made."
-             -   Fields, each in a .form-group with <label for=...> and an empty <span class="form-error">:
-             -     #booking-name, #booking-email, #booking-phone (optional),
-             -     #booking-service (cage, hitting, pitching, camp, team), #booking-date, #booking-time
-             -   Submit button (.btn-blue)
-             -   After the form: <div id="booking-confirmation" class="hidden"> for the success message
-             - js/booking.js makes it work
-        -->
+
+    <!-- ===== CONTACT + BOOKING ===== -->
+    <section class="section booking-section" id="booking">
+      <div class="container booking-layout">
+
+        <!-- CONTACT INFORMATION -->
+        <div class="booking-contact">
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Give Us a Call</h2>
+          <p>Have a question before making a request? Call The Brickyard during facility hours and someone can help you find the right option.</p>
+          <a class="booking-phone" href="tel:+16192990282">(619) 299-0282</a>
+
+          <div class="booking-hours">
+            <h3>When to Call</h3>
+            <p><strong>Monday:</strong> 12pm&ndash;7pm</p>
+            <p><strong>Tuesday&ndash;Friday:</strong> 12pm&ndash;8pm</p>
+            <p><strong>Saturday&ndash;Sunday:</strong> 10am&ndash;5pm</p>
+          </div>
+        </div>
+
+        <!-- BOOKING CARD -->
+        <div class="card booking-card">
+          <p class="eyebrow">Online Booking Flow</p>
+          <h2>Request a Booking</h2>
+          <p class="booking-description">Choose a service and your preferred date and time below.</p>
+
+          <div class="booking-demo-note">
+            <strong>Demo only:</strong> No real booking or payment is made, and the information entered below is not sent or stored.
+          </div>
+
+          <form id="booking-form" novalidate>
+            <div class="form-group">
+              <label for="booking-name">Full Name</label>
+              <input type="text" id="booking-name" name="name" autocomplete="name" aria-describedby="booking-name-error">
+              <span id="booking-name-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-email">Email Address</label>
+              <input type="email" id="booking-email" name="email" autocomplete="email" aria-describedby="booking-email-error">
+              <span id="booking-email-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-phone">Phone Number <span class="optional-label">(optional)</span></label>
+              <input type="tel" id="booking-phone" name="phone" autocomplete="tel" placeholder="619-555-1234" aria-describedby="booking-phone-error">
+              <span id="booking-phone-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-service">Service</label>
+              <select id="booking-service" name="service" aria-describedby="booking-service-error">
+                <option value="">Select a service</option>
+                <option value="cage">Batting Cage</option>
+                <option value="hitting">Hitting Lesson</option>
+                <option value="pitching">Pitching Lesson</option>
+                <option value="camp">Camp</option>
+                <option value="team">Team Training</option>
+              </select>
+              <span id="booking-service-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="booking-date-time">
+              <div class="form-group">
+                <label for="booking-date">Preferred Date</label>
+                <input type="date" id="booking-date" name="date" aria-describedby="booking-date-error">
+                <span id="booking-date-error" class="form-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-time">Preferred Time</label>
+                <input type="time" id="booking-time" name="time" aria-describedby="booking-time-error">
+                <span id="booking-time-error" class="form-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-blue booking-submit">Request Booking</button>
+          </form>
+
+          <!-- CONFIRMATION -->
+          <div id="booking-confirmation" class="booking-confirmation hidden" aria-live="polite" tabindex="-1">
+            <div class="booking-confirmation-icon" aria-hidden="true">&#10003;</div>
+            <h2>Request Received</h2>
+            <p class="booking-confirmation-message"></p>
+            <p class="booking-confirmation-note">This is only a demonstration. No reservation, payment, or personal information was actually submitted.</p>
+            <button type="button" class="btn btn-blue" id="booking-again">Make Another Request</button>
+          </div>
+        </div>
       </div>
     </section>
-    <!-- ===== SECTION: Location and map ===== -->
-    <section class="section section-light" id="location">
+
+    <!-- ===== LOCATION ===== -->
+    <section class="section section-light location-section" id="location">
       <div class="container">
-        <!-- TODO:
-             - Google Map of 5355 Grant St, San Diego, CA 92110: an <iframe> with a title attribute
-             -   (Google Maps > Share > Embed a map, or src="https://www.google.com/maps?q=5355+Grant+St,+San+Diego,+CA+92110&output=embed")
-             - Address, hours, and a "Get directions" link
-        -->
+        <div class="location-heading">
+          <p class="eyebrow">Visit the Yard</p>
+          <h2>Find The Brickyard</h2>
+        </div>
+
+        <div class="location-layout">
+          <div class="location-map">
+            <iframe
+              src="https://www.google.com/maps?q=5355+Grant+St,+San+Diego,+CA+92110&amp;output=embed"
+              title="Map showing 5355 Grant Street, San Diego, California"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="location-info">
+            <h3>Brickyard Cages</h3>
+            <address>
+              5355 Grant St<br>
+              San Diego, CA 92110
+            </address>
+
+            <div class="location-hours">
+              <h3>Hours</h3>
+              <p><strong>Mon:</strong> 12pm&ndash;7pm</p>
+              <p><strong>Tue&ndash;Fri:</strong> 12pm&ndash;8pm</p>
+              <p><strong>Sat&ndash;Sun:</strong> 10am&ndash;5pm</p>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=5355+Grant+St+San+Diego+CA+92110" target="_blank" rel="noopener" class="btn btn-blue">Get Directions</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== SHARED FOOTER (done) - identical on every page. #year is filled by main.js (Role 3, step 1). ===== -->
+  <!-- ===== SHARED FOOTER ===== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a href="home.html" class="logo"><b>BRICKYARD</b><small>CAGES &middot; SAN DIEGO</small></a>
+        <a href="home.html" class="logo">
+          <b>BRICKYARD</b>
+          <small>CAGES &middot; SAN DIEGO</small>
+        </a>
         <p>Built for hitters. Powered by San Diego.</p>
       </div>
+
       <div>
         <h2>Visit the yard</h2>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=5355+Grant+St+San+Diego+CA+92110" target="_blank" rel="noopener">5355 Grant St, San Diego, CA 92110</a>
         <a href="tel:+16192990282">(619) 299-0282</a>
       </div>
+
       <div>
         <h2>Hours</h2>
         <p>Mon: 12pm&ndash;7pm</p>
         <p>Tue&ndash;Fri: 12pm&ndash;8pm</p>
         <p>Sat&ndash;Sun: 10am&ndash;5pm</p>
       </div>
+
       <div>
         <h2>Quick links</h2>
         <a href="services.html">Lessons &amp; Camps</a>
@@ -105,6 +619,7 @@
         <a href="index.html">About this project</a>
       </div>
     </div>
+
     <div class="footer-bottom container">
       <span>Academic redesign concept for MIS 481. Not affiliated with The Brickyard Cages.</span>
       <span>&copy; <span id="year"></span> MIS 481 Project 2 Team</span>

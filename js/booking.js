@@ -1,37 +1,243 @@
 // booking.js - Role 5 (Content, AI & quality specialist)
-// ONLINE BOOKING FLOW (demo mode) on book.html - our main technology enhancement.
-// Nothing here is written yet - build it step by step. Nothing is ever sent or stored.
-//
-// Reserved IDs (you add these to book.html):
-//   #booking-form          - the <form novalidate>
-//   #booking-name, #booking-email, #booking-phone,
-//   #booking-service, #booking-date, #booking-time   - the fields
-//   #booking-confirmation  - hidden box shown after a valid request
-//   Each field sits in a .form-group with a <label> and an empty .form-error <span>
-//
-// ----------------------------------------------------------------
-// STEP 1 - Stop the real submit
-//   - Add a "submit" listener on #booking-form
-//   - First line inside it: event.preventDefault()   (demo mode - nothing is sent)
-//
-// STEP 2 - Validate
-//   - Write validateBooking() that checks each field and returns true/false:
-//       name at least 2 characters
-//       email looks like an email (a simple regular expression is fine)
-//       phone optional, but 10 digits if filled in
-//       service, date and time are chosen
-//   - Write showError(fieldId, message) that puts the message in that field's
-//     .form-error and clearErrors() that empties them all
-//
-// STEP 3 - Confirm
-//   - If valid: add "hidden" to the form, remove "hidden" from #booking-confirmation,
-//     and show a message with the person's first name, service, date and time
-//   - Add a "Make another request" button that resets the form and shows it again
-//
-// STEP 4 (nice to have)
-//   - Pre-select the service from the link, e.g. book.html?service=cage
-//     (new URLSearchParams(window.location.search).get('service'))
-//   - Block past dates: set the date input's min to today
-//
-// Check: empty form, bad email, short phone, and a full valid request all behave
-// correctly, with no Console errors.
+// Online booking flow - demo mode
+// No information is sent or stored.
+
+document.addEventListener("DOMContentLoaded", function () {
+  const bookingForm = document.getElementById("booking-form");
+  const bookingConfirmation = document.getElementById("booking-confirmation");
+  const bookingAgain = document.getElementById("booking-again");
+  const bookingDate = document.getElementById("booking-date");
+
+  if (!bookingForm) {
+    return;
+  }
+
+  setMinimumDate();
+  preselectService();
+
+  bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearErrors();
+
+    if (validateBooking()) {
+      showConfirmation();
+    }
+  });
+
+  const bookingFields = bookingForm.querySelectorAll("input, select");
+
+  bookingFields.forEach(function (field) {
+    field.addEventListener("input", function () {
+      clearFieldError(field.id);
+    });
+
+    field.addEventListener("change", function () {
+      clearFieldError(field.id);
+    });
+  });
+
+  if (bookingAgain) {
+    bookingAgain.addEventListener("click", function () {
+      bookingForm.reset();
+      clearErrors();
+      bookingConfirmation.classList.add("hidden");
+      bookingForm.classList.remove("hidden");
+      setMinimumDate();
+      preselectService();
+      document.getElementById("booking-name").focus();
+    });
+  }
+
+  // Prevent past dates from being selected.
+  function setMinimumDate() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    const todayString = year + "-" + month + "-" + day;
+
+    bookingDate.min = todayString;
+  }
+
+  // Preselect a service from URLs such as book.html?service=cage.
+  function preselectService() {
+    const bookingService = document.getElementById("booking-service");
+    const urlParameters = new URLSearchParams(window.location.search);
+    const requestedService = urlParameters.get("service");
+
+    if (!requestedService) {
+      return;
+    }
+
+    const validServices = ["cage", "hitting", "pitching", "camp", "team"];
+
+    if (validServices.includes(requestedService)) {
+      bookingService.value = requestedService;
+    }
+  }
+
+  // Validate all booking fields.
+  function validateBooking() {
+    const bookingName = document.getElementById("booking-name").value.trim();
+    const bookingEmail = document.getElementById("booking-email").value.trim();
+    const bookingPhone = document.getElementById("booking-phone").value.trim();
+    const bookingService = document.getElementById("booking-service").value;
+    const bookingDateValue = document.getElementById("booking-date").value;
+    const bookingTime = document.getElementById("booking-time").value;
+
+    let formIsValid = true;
+
+    if (bookingName.length < 2) {
+      showError("booking-name", "Please enter your name.");
+      formIsValid = false;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(bookingEmail)) {
+      showError("booking-email", "Please enter a valid email address.");
+      formIsValid = false;
+    }
+
+    // Phone is optional, but it must contain 10 digits if entered.
+    if (bookingPhone !== "") {
+      const phoneDigits = bookingPhone.replace(/\D/g, "");
+
+      if (phoneDigits.length !== 10) {
+        showError("booking-phone", "Phone number must contain 10 digits.");
+        formIsValid = false;
+      }
+    }
+
+    if (bookingService === "") {
+      showError("booking-service", "Please choose a service.");
+      formIsValid = false;
+    }
+
+    if (bookingDateValue === "") {
+      showError("booking-date", "Please choose a date.");
+      formIsValid = false;
+    } else if (isPastDate(bookingDateValue)) {
+      showError("booking-date", "Please choose today or a future date.");
+      formIsValid = false;
+    }
+
+    if (bookingTime === "") {
+      showError("booking-time", "Please choose a time.");
+      formIsValid = false;
+    }
+
+    if (!formIsValid) {
+      const firstInvalidField = bookingForm.querySelector('[aria-invalid="true"]');
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+      }
+    }
+
+    return formIsValid;
+  }
+
+  // Show an error below a field.
+  function showError(fieldId, message) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(fieldId + "-error");
+
+    field.setAttribute("aria-invalid", "true");
+
+    if (error) {
+      error.textContent = message;
+    }
+  }
+
+  // Clear one field's error.
+  function clearFieldError(fieldId) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(fieldId + "-error");
+
+    if (field) {
+      field.removeAttribute("aria-invalid");
+    }
+
+    if (error) {
+      error.textContent = "";
+    }
+  }
+
+  // Clear all form errors.
+  function clearErrors() {
+    const errorMessages = bookingForm.querySelectorAll(".form-error");
+
+    errorMessages.forEach(function (error) {
+      error.textContent = "";
+    });
+
+    const fields = bookingForm.querySelectorAll("input, select");
+
+    fields.forEach(function (field) {
+      field.removeAttribute("aria-invalid");
+    });
+  }
+
+  // Check whether the chosen date is before today.
+  function isPastDate(dateValue) {
+    const selectedDate = new Date(dateValue + "T00:00:00");
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    return selectedDate < today;
+  }
+
+  // Hide the form and display the demo confirmation.
+  function showConfirmation() {
+    const name = document.getElementById("booking-name").value.trim();
+    const serviceSelect = document.getElementById("booking-service");
+    const date = document.getElementById("booking-date").value;
+    const time = document.getElementById("booking-time").value;
+
+    const firstName = name.split(/\s+/)[0];
+    const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text;
+    const formattedDate = formatDate(date);
+    const formattedTime = formatTime(time);
+    const confirmationMessage = bookingConfirmation.querySelector(".booking-confirmation-message");
+
+    confirmationMessage.textContent =
+      "Thanks, " + firstName +
+      "! Your demo request for " + serviceName +
+      " on " + formattedDate +
+      " at " + formattedTime +
+      " has been validated.";
+
+    bookingForm.classList.add("hidden");
+    bookingConfirmation.classList.remove("hidden");
+    bookingConfirmation.focus();
+  }
+
+  // Convert YYYY-MM-DD into a readable date.
+  function formatDate(dateValue) {
+    const dateParts = dateValue.split("-");
+    const year = Number(dateParts[0]);
+    const month = Number(dateParts[1]) - 1;
+    const day = Number(dateParts[2]);
+    const date = new Date(year, month, day);
+
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+  }
+
+  // Convert 24-hour time into 12-hour time.
+  function formatTime(timeValue) {
+    const timeParts = timeValue.split(":");
+    const hour = Number(timeParts[0]);
+    const minute = timeParts[1];
+    const period = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+
+    return displayHour + ":" + minute + " " + period;
+  }
+});
