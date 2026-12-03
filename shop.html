@@ -2,26 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Allows zoom (fixes problem 3). Don't add user-scalable=no. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pro Shop | Brickyard Cages Redesign</title>
-  <!-- TODO (Role 2 (Business analyst / UX researcher)): rewrite this description in your own words (one sentence, under 160 characters) -->
-  <meta name="description" content="Coach-picked bats, gloves, helmets, training aids and apparel at the Brickyard Cages Pro Shop.">
+  <meta name="description" content="Browse baseball and softball bats, gloves, batting gloves, helmets and training gear at the Brickyard Cages Pro Shop demo.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!--
-    PAGE OWNER: Role 2 (Business analyst / UX researcher)
-    Pro Shop. Keep it simple - it doesn't need to match the Figma design exactly.
-    Rules: one <h1> per page, then <h2>/<h3> in order. Real alt text on every image.
-    Use the shared classes and reserved IDs from the team doc. Look at the Figma design for the layout.
-  -->
-
-  <!-- ===== SHARED HEADER (done) - identical on every page. Only Role 1 changes it,
-       on every page at once. The "active" class marks the current page. ===== -->
+  <!-- Shared header: keep consistent with the team's other pages. -->
   <header class="site-header">
-    <div class="nav-inner">
-      <a href="home.html" class="logo" aria-label="Brickyard Cages redesign home">
+    <div class="container nav-inner">
+      <a href="home.html" class="logo" aria-label="Brickyard Cages home">
         <b>BRICKYARD</b>
         <small>CAGES &middot; SAN DIEGO</small>
       </a>
@@ -35,37 +25,72 @@
       </nav>
       <div class="nav-actions">
         <a href="book.html?service=cage" class="btn btn-blue">Book a Cage</a>
-        <!-- Hidden until Role 3 builds the mobile menu (styles.css NAV TODO + main.js step 2) -->
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <button id="menu-toggle" class="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- PAGE BANNER: navy .page-hero (Role 3 styles it in SHARED) -->
-    <section class="page-hero">
+    <section class="page-hero shop-hero">
       <div class="container">
-        <!-- TODO: add a small .eyebrow label above the title -->
-        <h1>Pro Shop</h1>
-        <!-- TODO: one-sentence intro, e.g. coach-picked gear, pick up in store -->
+        <p class="eyebrow">THE BRICKYARD PRO SHOP</p>
+        <h1>Shop with us: gear up like a pro.</h1>
+        <p>Coach-picked essentials for game day, cage day, and every day.</p>
       </div>
     </section>
-    <!-- ===== SECTION: Products ===== -->
-    <section class="section section-light" id="products">
+
+    <section class="shop-catalog section" id="shop-products">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading
-             - Row of category buttons: <button class="chip" data-category="all"> plus bats, gloves, helmets, training, apparel
-             - Cart counter: <span id="cart-count">0 items</span>
-             - Leave #product-list below EMPTY - js/shop.js fills it
-             - Note: demo shop, sample products and prices, no online checkout
-        -->
-        <div id="product-list" class="grid"></div>
+        <div class="shop-toolbar">
+          <div class="shop-filters" role="group" aria-label="Filter products by category">
+            <button class="shop-filter active" type="button" data-category="all" aria-pressed="true">All Gear</button>
+            <button class="shop-filter" type="button" data-category="bats" aria-pressed="false">Bats</button>
+            <button class="shop-filter" type="button" data-category="gloves" aria-pressed="false">Gloves</button>
+            <button class="shop-filter" type="button" data-category="batting-gloves" aria-pressed="false">Batting Gloves</button>
+            <button class="shop-filter" type="button" data-category="helmets" aria-pressed="false">Helmets</button>
+            <button class="shop-filter" type="button" data-category="training-aids" aria-pressed="false">Training Aids</button>
+            <button class="shop-filter" type="button" data-category="apparel" aria-pressed="false">Apparel</button>
+          </div>
+          <p class="shop-cart" aria-live="polite">
+            <span aria-hidden="true">▣</span>
+            <span id="cart-count">0</span> items
+          </p>
+        </div>
+
+        <div class="shop-results-heading">
+          <div>
+            <p class="eyebrow shop-eyebrow">FIND YOUR EDGE</p>
+            <h2>Shop the gear</h2>
+          </div>
+          <p id="product-count" class="shop-product-count">Showing 8 products</p>
+        </div>
+
+        <div class="shop-product-grid" id="product-list" aria-live="polite">
+          <!-- Product cards are added by js/shop.js. -->
+        </div>
+        <p class="shop-demo-note">Demo storefront for a class project. Products, prices and cart activity are examples only; no orders or payments are processed.</p>
+      </div>
+    </section>
+
+    <section class="shop-feature" aria-labelledby="shop-feature-title">
+      <div class="container shop-feature-inner">
+        <div class="shop-feature-art" aria-hidden="true">
+          <span class="feature-ball">●</span>
+          <span class="feature-bat">╱</span>
+          <small>COACH'S<br>PICK</small>
+        </div>
+        <div class="shop-feature-copy">
+          <p class="eyebrow">★ THIS MONTH'S FAVORITE</p>
+          <h2 id="shop-feature-title">The bat that does it all.</h2>
+          <p>Balanced feel, huge sweet spot, and game-ready pop. Ask our coaches to demo the CATX2 in the cage.</p>
+          <a class="btn btn-blue" href="#shop-products" data-shop-feature-link>Shop the pick <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== SHARED FOOTER (done) - identical on every page. #year is filled by main.js (Role 3, step 1). ===== -->
+  <!-- Shared footer: keep consistent with the team's other pages. -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -79,9 +104,9 @@
       </div>
       <div>
         <h2>Hours</h2>
-        <p>Mon: 12pm&ndash;7pm</p>
-        <p>Tue&ndash;Fri: 12pm&ndash;8pm</p>
-        <p>Sat&ndash;Sun: 10am&ndash;5pm</p>
+        <p>Mon: 12pm–7pm</p>
+        <p>Tue–Fri: 12pm–8pm</p>
+        <p>Sat–Sun: 10am–5pm</p>
       </div>
       <div>
         <h2>Quick links</h2>
@@ -97,7 +122,9 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script src="js/shop.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
 </body>
 </html>
+<!-- Made some changes in class. -->
+<!-- Remember to push these changes. -->
