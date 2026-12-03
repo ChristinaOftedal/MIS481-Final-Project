@@ -87,12 +87,6 @@
     <!-- ===== SECTION: Private lessons ===== -->
     <section class="section section-light" id="lessons">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading + one sentence
-             - Three lesson .card items: hitting fundamentals, advanced hitting, pitching
-             - Each: ages, length, price, Book link to book.html?service=hitting or ?service=pitching
-             - Note that prices are samples for this academic concept
-        -->
           <div class="section-heading">
             <div>
               <p class="eyebrow burgundy">One-on-one coaching</p>
@@ -126,7 +120,7 @@
             <a class="btn btn-blue" href="book.html?service=pitching">Book a lesson</a>
           </article>
 
-
+          </div>
       </div>
     </section>
     <!-- ===== SECTION: Price calculator ===== -->
@@ -141,6 +135,43 @@
              -   <output id="calc-total">  and  <span id="calc-error" class="form-error">
              - js/calculator.js makes it work
         -->
+             <div class="section-heading">
+              <div>
+                <p class="eyebrow burgundy">Plan your visit</p>
+                <h2 class="section-title">Build your estimate.</h2>
+              </div>
+              <p>Choose a service and session length to see an estimated total before you book.</p>
+            </div>
+
+            <div class="card calculator-card">
+              <div class="form-group">
+                <label for="calc-service">Service</label>
+                <select id="calc-service" name="calc-service">
+                  <option value="cage">Cage rental</option>
+                  <option value="hitting">Hitting lesson</option>
+                  <option value="pitching">Pitching lesson</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="calc-length">Session length</label>
+                <select id="calc-length" name="calc-length">
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-sessions">Number of sessions</label>
+                <input id="calc-sessions" name="calc-sessions" type="number" min="1" max="20" value="1">
+              </div>
+
+              <div class="calculator-total">
+            <span>Estimated total</span>
+            <output id="calc-total" for="calc-service calc-length calc-sessions">$25.00</output>
+          </div>
+          <span id="calc-error" class="form-error" role="alert" aria-live="polite"></span>
+        </div>
       </div>
     </section>
     <!-- ===== SECTION: Camps (filter + cards) ===== -->
