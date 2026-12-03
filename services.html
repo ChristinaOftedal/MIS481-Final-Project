@@ -375,63 +375,6 @@
         font-weight: 700;
       }
 
-      /* lessons/camps tab */
-      /* Lessons and Camps tabs */
-
-      .program-tabs {
-        width: min(calc(100% - 64px), 476px);
-        height: 62px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-        margin: 70px auto 0;
-        padding: 6px;
-        border-radius: 10px;
-        background: #eef0f4;
-        box-shadow: 0 9px 18px rgba(16, 41, 69, 0.08);
-      }
-
-      .program-tab {
-        display: grid;
-        place-items: center;
-        min-width: 0;
-        border: 0;
-        border-radius: 7px;
-        color: var(--navy);
-        background: transparent;
-        cursor: pointer;
-        font: inherit;
-        font-size: 15px;
-        font-weight: 800;
-        transition: 0.2s ease;
-      }
-
-      .program-tab:hover {
-        color: var(--burgundy);
-      }
-
-      .program-tab.is-active {
-        color: #fff;
-        background: var(--burgundy);
-        box-shadow: 0 7px 13px rgba(134, 29, 45, 0.25);
-      }
-
-      .program-panel[hidden] {
-        display: none !important;
-      }
-
-      @media (max-width: 620px) {
-        .program-tabs {
-          width: calc(100% - 40px);
-          height: 58px;
-          margin-top: 50px;
-        }
-
-        .program-tab {
-          font-size: 14px;
-        }
-      }
-
       /* Responsive layout */
 
       @media (max-width: 1300px) {
@@ -628,9 +571,7 @@
         <p class="hero-copy">Personal instruction and high-energy camps for players ready to grow.</p>
       </div>
     </section>
-
     <!-- ===== SECTION: Cage rentals ===== -->
-     
     <section class="section" id="cages">
       <div class="container">
           <div class="section-heading">
@@ -664,29 +605,8 @@
         </div>
       </div>
     </section>
-    <div class="program-tabs" role="tablist" aria-label="Choose a program">
-      <button
-        class="program-tab is-active"
-        type="button"
-        role="tab"
-        aria-selected="true"
-        aria-controls="lessons"
-        data-program="lessons">
-        Private Lessons
-      </button>
-
-      <button
-        class="program-tab"
-        type="button"
-        role="tab"
-        aria-selected="false"
-        aria-controls="camps"
-        data-program="camps">
-        Camps
-      </button>
-    </div>
     <!-- ===== SECTION: Private lessons ===== -->
-    <section class="section section-light program-panel" id="lessons">
+    <section class="section section-light" id="lessons">
       <div class="container">
           <div class="section-heading">
             <div>
@@ -777,7 +697,7 @@
     </section>
     
     <!-- ===== SECTION: Camps (filter + cards) ===== -->
-    <section class="section section-light program-panel" id="camps" hidden>
+    <section class="section section-light" id="camps">
       <div class="container">
         <!-- TODO:
              - <h2> heading + one sentence
@@ -862,3 +782,4 @@
   <script src="js/camps.js"></script>
 </body>
 </html>
+
