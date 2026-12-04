@@ -4,10 +4,571 @@
   <meta charset="UTF-8">
   <!-- Allows zoom (fixes problem 3). Don't add user-scalable=no. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cage Rates, Lessons &amp; Camps | Brickyard Cages Redesign</title>
-  <!-- TODO (Role 4 (Front-end developer); camp cards come from Role 1's js/camps.js): rewrite this description in your own words (one sentence, under 160 characters) -->
-  <meta name="description" content="Batting cage rates, private hitting and pitching lessons, a price calculator, and youth camps you can filter by age and month.">
+  <title>Cages, Lessons & Camps | Brickyard Cages Redesign</title>
+  <meta name="description" content="Batting cage rates, lesson packages and youth camps in San Diego.">
   <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+
+      :root {
+        --navy: #102945;
+        --navy-dark: #0d223a;
+        --gold: #f5c52b;
+        --burgundy: #861d2d;
+        --burgundy-dark: #741827;
+        --cream: #f7f6f1;
+        --muted: #69717b;
+        --line: #dfe2e5;
+        --soft-pink: #f9e9ea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--navy);
+        background: #fff;
+        font-family: "Inter", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      /* Shared page layout */
+
+      .container {
+        width: min(calc(100% - 64px), 1440px);
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 106px 0 104px;
+        background: #fff;
+      }
+
+      .section-light {
+        background: #fff;
+      }
+
+      #calculator {
+        background: var(--cream);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-top: 0;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        margin: 0 0 20px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .eyebrow.gold {
+        color: var(--gold);
+      }
+
+      .eyebrow.burgundy {
+        color: var(--burgundy);
+      }
+
+      /* Hero */
+
+      .page-hero {
+        position: relative;
+        isolation: isolate;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        color: #fff;
+        background: var(--navy-dark);
+      }
+
+      .page-hero::before,
+      .page-hero::after {
+        position: absolute;
+        z-index: -1;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .page-hero::before {
+        top: -180px;
+        right: 230px;
+      }
+
+      .page-hero::after {
+        right: -90px;
+        bottom: -190px;
+      }
+
+      /* The original HTML contains a duplicate page heading. Hide it so the hero
+        matches the previous Lessons & Camps attachment. */
+
+      .page-hero .container > h1:first-child {
+        display: none;
+      }
+
+      .page-hero .container {
+        padding: 56px 0 52px;
+      }
+
+      .page-hero #page-title {
+        max-width: 1000px;
+        margin-bottom: 16px;
+        color: #fff;
+        font-size: clamp(60px, 6vw, 96px);
+        letter-spacing: -0.025em;
+        line-height: 0.85;
+      }
+
+      .hero-copy {
+        margin: 0;
+        color: #c5ced9;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      /* Section headings */
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 480px;
+        align-items: end;
+        gap: 40px;
+        margin-bottom: 36px;
+      }
+
+      .section-heading .eyebrow {
+        margin-bottom: 22px;
+      }
+
+      .section-title {
+        margin-bottom: 0;
+        color: var(--navy);
+        font-size: clamp(52px, 4.2vw, 72px);
+        letter-spacing: -0.02em;
+        line-height: 0.87;
+      }
+
+      .section-heading > p {
+        max-width: 480px;
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.45;
+      }
+
+      /* Cards */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        min-height: 376px;
+        flex-direction: column;
+        padding: 36px 35px 92px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 10px 22px rgba(16, 41, 69, 0.06);
+      }
+
+      .card h3 {
+        margin-bottom: 25px;
+        color: var(--navy);
+        font-size: 30px;
+        letter-spacing: 0;
+        line-height: 1;
+      }
+
+      .card > p:not(.card-price) {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .card-badge {
+        display: inline-block;
+        align-self: flex-start;
+        margin-bottom: 38px;
+        padding: 9px 13px 8px;
+        border-radius: 999px;
+        color: var(--burgundy);
+        background: var(--soft-pink);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .card-price {
+        position: absolute;
+        right: 35px;
+        bottom: 22px;
+        left: 35px;
+        display: flex;
+        align-items: baseline;
+        margin: 0;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--navy);
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 35px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .card-price small {
+        margin-left: 4px;
+        font-family: "Inter", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* Buttons used by the page content */
+
+      .card > .btn,
+      .calculator-card .btn {
+        position: absolute;
+        right: 35px;
+        bottom: 21px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+        border: 0;
+        border-radius: 6px;
+        color: #fff;
+        background: var(--burgundy);
+        box-shadow: 0 6px 12px rgba(134, 29, 45, 0.2);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: 0.2s ease;
+      }
+
+      .card > .btn:hover,
+      .card > .btn:focus-visible,
+      .calculator-card .btn:hover,
+      .calculator-card .btn:focus-visible {
+        background: var(--burgundy-dark);
+        transform: translateY(-2px);
+      }
+
+      /* Calculator */
+
+      .calculator-card {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        min-height: auto;
+        padding: 36px;
+      }
+
+      .form-group {
+        display: grid;
+        gap: 9px;
+      }
+
+      .form-group label {
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .form-group select,
+      .form-group input {
+        width: 100%;
+        min-height: 48px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--navy);
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+      }
+
+      .form-group select:focus,
+      .form-group input:focus {
+        outline: 2px solid rgba(134, 29, 45, 0.25);
+        border-color: var(--burgundy);
+      }
+
+      .calculator-total {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      .calculator-total output {
+        color: var(--burgundy);
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 38px;
+      }
+
+      .form-error {
+        grid-column: 1 / -1;
+        color: var(--burgundy);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* Camp filters */
+
+      .camp-filters {
+        display: flex;
+        align-items: end;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .camp-filters .form-group {
+        width: 220px;
+      }
+
+      #camp-count {
+        margin-bottom: 14px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* Responsive layout */
+
+      @media (max-width: 1300px) {
+        .container {
+          width: calc(100% - 120px);
+        }
+
+        .section-heading {
+          grid-template-columns: minmax(0, 1fr) 390px;
+        }
+
+        .card {
+          padding-right: 28px;
+          padding-left: 28px;
+        }
+
+        .card-price {
+          right: 28px;
+          left: 28px;
+        }
+
+        .card > .btn {
+          right: 28px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .page-hero {
+          min-height: 370px;
+        }
+
+        .section {
+          padding-top: 90px;
+        }
+
+        .section-heading {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .section-heading > p {
+          max-width: 500px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: 285px;
+        }
+
+        .calculator-card {
+          grid-template-columns: 1fr;
+        }
+
+        .calculator-total,
+        .form-error {
+          grid-column: auto;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .container {
+          width: calc(100% - 40px);
+        }
+
+        .page-hero {
+          min-height: 340px;
+        }
+
+        .page-hero .container {
+          padding: 60px 0;
+        }
+
+        .eyebrow {
+          margin-bottom: 18px;
+          font-size: 11px;
+        }
+
+        .page-hero #page-title {
+          font-size: clamp(56px, 17vw, 90px);
+        }
+
+        .hero-copy {
+          font-size: 16px;
+        }
+
+        .section {
+          padding: 60px 0 70px;
+        }
+
+        .section-title {
+          font-size: 54px;
+        }
+
+        .section-heading > p {
+          font-size: 16px;
+        }
+
+        .card {
+          min-height: 260px;
+          padding: 30px 24px 84px;
+        }
+
+        .card-badge {
+          margin-bottom: 27px;
+          font-size: 10px;
+        }
+
+        .card h3 {
+          margin-bottom: 27px;
+          font-size: 27px;
+        }
+
+        .card > p:not(.card-price) {
+          font-size: 12px;
+        }
+
+        .card-price {
+          right: 24px;
+          bottom: 19px;
+          left: 24px;
+          font-size: 31px;
+        }
+
+        .card > .btn {
+          right: 24px;
+          bottom: 18px;
+          padding: 12px 14px;
+          font-size: 11px;
+        }
+
+        .calculator-card {
+          padding: 24px;
+        }
+
+        .camp-filters {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .camp-filters .form-group {
+          width: 100%;
+        }
+
+        #camp-count {
+          margin-bottom: 0;
+        }
+      }
+      .camp-filters {
+        display: flex;
+        align-items: flex-end;
+        gap: 20px;
+        margin: 25px 0 40px;
+      }
+
+      .camp-filters .form-group {
+        width: 240px;
+      }
+
+      #camp-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+
+      #camp-count {
+        padding-bottom: 14px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        #camp-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .camp-filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .camp-filters .form-group {
+          width: 100%;
+        }
+      }
+
+
+  </style>
 </head>
 <body>
   <!--
@@ -45,30 +606,83 @@
     <!-- PAGE BANNER: navy .page-hero (Role 3 styles it in SHARED) -->
     <section class="page-hero">
       <div class="container">
-        <!-- TODO: add a small .eyebrow label above the title -->
         <h1>Lessons &amp; Camps</h1>
-        <!-- TODO: one-sentence intro, e.g. cage rentals, coaching and camps with every price up front -->
+        <p class="eyebrow gold">Coaching &amp; development</p>
+        <h1 id="page-title">Put in the work.</h1>
+        <p class="hero-copy">Personal instruction and high-energy camps for players ready to grow.</p>
       </div>
     </section>
     <!-- ===== SECTION: Cage rentals ===== -->
     <section class="section" id="cages">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading + one sentence
-             - Three rate .card items: 30-minute cage, 60-minute cage, team rental
-             - Each card: what's included, price, and a Book link to book.html?service=cage (or ?service=team)
-        -->
+          <div class="section-heading">
+          <div>
+            <p class="eyebrow burgundy">Batting cages</p>
+            <h2 class="section-title">Get your reps in.</h2>
+          </div>
+          <p>Flexible cage rentals for solo practice, small groups, and full-team workouts.</p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <h3>30-minute cage</h3>
+              <p>One private batting cage with baseballs and a pitching machine included.</p>
+              <p class="card-price">$25 <small>/ visit</small></p>
+              <a class="btn btn-blue" href="book.html?service=cage&amp;length=30">Book a cage</a>
+            </article>
+
+            <article class="card">
+              <h3>60-minute cage</h3>
+              <p>Extra time to work through a full hitting session at your own pace.</p>
+              <p class="card-price">$40 <small>/ visit</small></p>
+              <a class="btn btn-blue" href="book.html?service=cage&amp;length=60">Book a cage</a>
+            </article>
+
+            <article class="card">
+              <h3>Team rental</h3>
+              <p>Reserve multiple cages for team practices, drills, and organized workouts.</p>
+              <p class="card-price">$125 <small>/ hour</small></p>
+              <a class="btn btn-blue" href="book.html?service=team">Book your team</a>
+            </article>
+        </div>
       </div>
     </section>
     <!-- ===== SECTION: Private lessons ===== -->
     <section class="section section-light" id="lessons">
       <div class="container">
-        <!-- TODO:
-             - <h2> heading + one sentence
-             - Three lesson .card items: hitting fundamentals, advanced hitting, pitching
-             - Each: ages, length, price, Book link to book.html?service=hitting or ?service=pitching
-             - Note that prices are samples for this academic concept
-        -->
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow burgundy">One-on-one coaching</p>
+              <h2 class="section-title">Lessons built around you.</h2>
+            </div>
+            <p>Focused instruction, clear feedback, and a plan for your next step.</p>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <span class="card-badge">Best for beginners</span>
+              <h3>Hitting fundamentals</h3>
+              <p>Ages 7–12<br>30 minutes</p>
+              <p class="card-price">$45 <small>/ session</small></p>
+              <a class="btn btn-blue" href="book.html?service=hitting">Book a lesson</a>
+            </article>
+
+            <article class="card">
+            <span class="card-badge">Most popular</span>
+            <h3>Advanced hitting</h3>
+            <p>Ages 13+<br>45 minutes</p>
+            <p class="card-price">$70 <small>/ session</small></p>
+            <a class="btn btn-blue" href="book.html?service=hitting">Book a lesson</a>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Arm care included</span>
+            <h3>Pitching mechanics</h3>
+            <p>Ages 10+<br>45 minutes</p>
+            <p class="card-price">$75 <small>/ session</small></p>
+            <a class="btn btn-blue" href="book.html?service=pitching">Book a lesson</a>
+          </article>
+
+          </div>
       </div>
     </section>
     <!-- ===== SECTION: Price calculator ===== -->
@@ -83,8 +697,46 @@
              -   <output id="calc-total">  and  <span id="calc-error" class="form-error">
              - js/calculator.js makes it work
         -->
+             <div class="section-heading">
+              <div>
+                <p class="eyebrow burgundy">Plan your visit</p>
+                <h2 class="section-title">Build your estimate.</h2>
+              </div>
+              <p>Choose a service and session length to see an estimated total before you book.</p>
+            </div>
+
+            <div class="card calculator-card">
+              <div class="form-group">
+                <label for="calc-service">Service</label>
+                <select id="calc-service" name="calc-service">
+                  <option value="cage">Cage rental</option>
+                  <option value="hitting">Hitting lesson</option>
+                  <option value="pitching">Pitching lesson</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-length">Session length</label>
+                <select id="calc-length" name="calc-length">
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-sessions">Number of sessions</label>
+                <input id="calc-sessions" name="calc-sessions" type="number" min="1" max="20" value="1">
+              </div>
+
+              <div class="calculator-total">
+            <span>Estimated total</span>
+            <output id="calc-total" for="calc-service calc-length calc-sessions">$25.00</output>
+          </div>
+          <span id="calc-error" class="form-error" role="alert" aria-live="polite"></span>
+        </div>
       </div>
     </section>
+    
     <!-- ===== SECTION: Camps (filter + cards) ===== -->
     <section class="section section-light" id="camps">
       <div class="container">
@@ -96,7 +748,44 @@
              -   optional: <span id="camp-count"></span>
              - Leave #camp-list below EMPTY - Role 1's js/camps.js fills it with camp cards
         -->
-        <div id="camp-list" class="grid"></div>
+             <div class="section-heading">
+              <div>
+                <p class="eyebrow burgundy">Train together</p>
+                <h2 class="section-title">Camps that build ballplayers.</h2>
+              </div>
+              <p>Great reps, smart competition, and a whole lot of fun for players of every level.</p>
+            </div>
+
+            <div class="camp-filters" aria-label="Filter camps">
+              <div class="form-group">
+                <label for="camp-filter-age">Player age</label>
+
+                <select id="camp-filter-age" name="camp-filter-age">
+                  <option value="all">All ages</option>
+                  <option value="6-9">Ages 6–9</option>
+                  <option value="10-13">Ages 10–13</option>
+                  <option value="14-18">Ages 14–18</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="camp-filter-month">Month</label>
+
+                <select id="camp-filter-month" name="camp-filter-month">
+                  <option value="all">All months</option>
+                  <option value="nov">November</option>
+                  <option value="dec">December</option>
+                  <option value="apr">April</option>
+                  <option value="jun">June</option>
+                  <option value="jul">July</option>
+                  <option value="aug">August</option>
+                </select>
+              </div>
+
+              <span id="camp-count" aria-live="polite"></span>
+            </div>
+
+            <div id="camp-list" class="grid"></div>
       </div>
     </section>
   </main>
@@ -136,5 +825,97 @@
   <script src="js/main.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/camps.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+  const campList = document.getElementById("camp-list");
+  const ageFilter = document.getElementById("camp-filter-age");
+  const monthFilter = document.getElementById("camp-filter-month");
+  const campCount = document.getElementById("camp-count");
+
+  const camps = [
+    {
+      title: "Summer Slugger Camp",
+      badge: "12 spots left",
+      age: "Ages 8–12",
+      ageGroup: "6-9",
+      month: "jun",
+      dates: "Jun 16–19 · 9am–1pm",
+      price: "$249",
+      unit: "/ player"
+    },
+    {
+      title: "All-Skills Camp",
+      badge: "8 spots left",
+      age: "Ages 10–14",
+      ageGroup: "10-13",
+      month: "jul",
+      dates: "Jul 14–17 · 9am–2pm",
+      price: "$295",
+      unit: "/ player"
+    },
+    {
+      title: "High School Prep",
+      badge: "New",
+      age: "Ages 14–18",
+      ageGroup: "14-18",
+      month: "aug",
+      dates: "Aug 4–7 · 10am–2pm",
+      price: "$325",
+      unit: "/ player"
+    }
+  ];
+
+  function displayCamps() {
+    const selectedAge = ageFilter.value;
+    const selectedMonth = monthFilter.value;
+
+    const filteredCamps = camps.filter(function (camp) {
+      const matchesAge =
+        selectedAge === "all" || camp.ageGroup === selectedAge;
+
+      const matchesMonth =
+        selectedMonth === "all" || camp.month === selectedMonth;
+
+      return matchesAge && matchesMonth;
+    });
+
+    campList.innerHTML = "";
+
+    filteredCamps.forEach(function (camp) {
+      campList.innerHTML += `
+        <article class="card camp-card">
+          <span class="card-badge">${camp.badge}</span>
+
+          <h3>${camp.title}</h3>
+
+          <p>
+            ${camp.age}<br>
+            ${camp.dates}
+          </p>
+
+          <p class="card-price">
+            ${camp.price}
+            <small>${camp.unit}</small>
+          </p>
+
+          <a class="btn btn-blue" href="book.html?service=camp">
+            Register
+          </a>
+        </article>
+      `;
+    });
+
+    campCount.textContent =
+      filteredCamps.length + " camp" +
+      (filteredCamps.length === 1 ? "" : "s") + " available";
+  }
+
+  ageFilter.addEventListener("change", displayCamps);
+  monthFilter.addEventListener("change", displayCamps);
+
+  displayCamps();
+});
+  </script>
 </body>
 </html>
+
