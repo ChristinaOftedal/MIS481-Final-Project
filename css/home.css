@@ -1,0 +1,996 @@
+:root {
+    --maroon: #6f262e;
+    --yellow: #edc64a;
+    --navy: #152440;
+    --cream: #f5f3ef;
+    --white: #ffffff;
+    --gray: #5a6475;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    line-height: 1.05;
+}
+
+.container {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+}
+
+
+
+/* ================= NAV BAR ================= */
+
+/* The navy bar. "sticky" keeps it at the top while you scroll */
+.site-header {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* sits above everything else on the page */
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* Lays out logo, links, and button in one row */
+.nav-inner {
+    display: flex;
+    align-items: center;
+    /* vertically center everything */
+    justify-content: space-between;
+    height: 84px;
+}
+
+.site-header .nav-inner {
+    width: 100%;
+    max-width: none;
+    padding: 0 3rem;
+    /* gap from the screen edges; lower it to push the logo further left */
+}
+
+/* ---------- Logo ---------- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--white);
+}
+
+/* Outer yellow ring */
+.logo-ring {
+    width: 46px;
+    height: 46px;
+    border: 3px solid var(--yellow);
+    border-radius: 50%;
+    /* 50% turns a square into a circle */
+    position: relative;
+}
+
+/* Yellow dot in the center (::after adds a shape without extra HTML) */
+.logo-ring::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    /* how far the dot sits in from the ring's edges */
+    background: var(--yellow);
+    border-radius: 50%;
+}
+
+.logo-text strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    line-height: 1;
+    letter-spacing: .02em;
+}
+
+.logo-text small {
+    font-size: .65rem;
+    letter-spacing: .22em;
+    color: #b8c0d0;
+    font-weight: 600;
+}
+
+/* ---------- Links ---------- */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+}
+
+.site-nav a {
+    color: var(--white);
+    font-weight: 600;
+    padding: 1.85rem 0;
+    /* tall padding so the underline sits at the bottom of the bar */
+    border-bottom: 3px solid transparent;
+    /* invisible until hover/active */
+}
+
+/* Yellow underline on hover and on the current page */
+.site-nav a:hover,
+.site-nav a.active {
+    border-bottom-color: var(--yellow);
+}
+
+/* ---------- Buttons (reused later in the hero and CTA) ---------- */
+.btn {
+    display: inline-block;
+    padding: .9rem 1.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    transition: filter .2s;
+    /* smooth hover effect */
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn-yellow {
+    background: var(--yellow);
+    color: var(--navy) !important;
+}
+
+.site-nav a.btn {
+    border-bottom: none;
+    padding: .9rem 1.6rem;
+}
+
+/* no underline on the button */
+
+/* ---------- Hamburger (hidden on desktop) ---------- */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    background: var(--white);
+    border-radius: 2px;
+}
+
+
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    /* lets the overlay + badge sit on top */
+    min-height: calc(100vh - 84px);
+    /* fill the screen minus the nav height */
+    display: flex;
+    align-items: center;
+    /* vertically center the text */
+    background: url("../images/hero.jpg") center / cover no-repeat;
+    /* ../ = go up out of the css folder to find images/ */
+    /* cover = scale the photo to fill the area without stretching */
+}
+
+/* Navy-to-transparent gradient: dark on the left (behind text), lighter on the right */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* cover the whole hero */
+    background: linear-gradient(90deg, rgba(21, 36, 64, .92) 0%, rgba(21, 36, 64, .65) 50%, rgba(21, 36, 64, .25) 100%);
+}
+
+.hero-content {
+    position: relative;
+    /* sits above the overlay */
+    padding: 4rem 3rem;
+    max-width: 900px;
+    color: var(--white);
+}
+
+/* Small spaced-out yellow label (reused in later sections) */
+.eyebrow {
+    color: var(--yellow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .9rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    /* clamp(min, preferred, max) = text shrinks on small screens */
+    line-height: .95;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+    color: var(--yellow);
+}
+
+/* "Brickyard Cages." in yellow */
+
+.hero-text {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    color: #e6e9ef;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* wrap = stack if no room */
+
+/* New button styles */
+.btn-maroon {
+    background: var(--maroon);
+    color: var(--white);
+}
+
+.btn-outline {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+/* Yellow tag pinned to the bottom-right corner */
+.hero-badge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    padding: 1.5rem 3rem;
+}
+
+/* ================= WHO WE ARE + HOURS =================  */
+
+.about-hours {
+    padding: 7rem 0;
+    background: var(--white);
+}
+
+/* Two columns: text gets more space (1.3fr) than the card (1fr) */
+.about-grid {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 7rem;
+    align-items: center;
+}
+
+/* Reusable section heading styles */
+.eyebrow-maroon {
+    color: var(--maroon);
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: 1.5rem;
+}
+
+.lead {
+    font-size: 1.25rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+/* Checkmark list */
+.checks {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-weight: 700;
+}
+
+.checks li::before {
+    content: "✓";
+    /* adds the check before each item */
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: .5rem;
+    border: 2px solid var(--maroon);
+    border-radius: 50%;
+    color: var(--maroon);
+    font-size: .75rem;
+}
+
+/* ---------- Hours card ---------- */
+.hours-card {
+    background: var(--white);
+    border: 1px solid #e6e3dd;
+    border-top: 6px solid var(--maroon);
+    /* maroon stripe on top */
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(21, 36, 64, .08);
+    /* soft shadow */
+}
+
+.hours-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.hours-head h3 {
+    font-size: 2rem;
+}
+
+/* Status pill: green when open, red when closed (JS swaps the class) */
+.status {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    background: #e6f4ea;
+    color: #1e7b3a;
+}
+
+.status.closed {
+    background: #fbe9ea;
+    color: var(--maroon);
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #ece9e3;
+    color: var(--gray);
+}
+
+.hours-list strong {
+    color: var(--navy);
+}
+
+/* Today's row (JS adds "today") */
+.hours-list li.today {
+    background: #fdf6dc;
+    margin: 0 -1rem;
+    padding-inline: 1rem;
+    /* highlight stretches a bit wider */
+    border-radius: 6px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.btn-block {
+    display: block;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+
+/* ================= SERVICES ================= */
+
+.services {
+    background: var(--cream);
+    padding: 7rem 0;
+}
+
+/* Centered heading block */
+.section-head {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.section-head .lead {
+    margin-bottom: 0;
+}
+
+/* 3 equal columns */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid #e6e3dd;
+    border-radius: 14px;
+    padding: 2.5rem;
+    transition: transform .25s, box-shadow .25s;
+    /* smooth hover animation */
+}
+
+/* Hover: card lifts up with a shadow */
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(21, 36, 64, .1);
+}
+
+/* Icon on the left, number on the right */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    /* center the icon in the box */
+    background: #f6e9ea;
+    /* light pink */
+    color: var(--maroon);
+    border-radius: 10px;
+    font-size: 1.75rem;
+}
+
+.card-num {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    line-height: 1;
+    color: #ebe8e2;
+    /* very faint gray */
+}
+
+.service-card h3 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.card-link {
+    color: var(--maroon);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .9rem;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+
+
+/* ================= CTA BAND ================= */
+
+.cta-band {
+    background: var(--maroon);
+    padding: 4.5rem 0;
+    color: var(--white);
+}
+
+/* Text left, button right, vertically centered */
+.cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+}
+
+.eyebrow-light {
+    color: #f1c9cc;
+    margin-bottom: .5rem;
+}
+
+/* soft pink label on maroon */
+
+.cta-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.btn-lg {
+    padding: 1.2rem 2.25rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+
+/* ================= FOOTER ================= */
+
+.site-footer {
+    background: var(--navy);
+    color: #b8c0d0;
+    padding: 5rem 0 2rem;
+}
+
+/* 4 columns; first one is wider for the logo */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    /* thin divider line */
+}
+
+.footer-tag {
+    margin: 1.5rem 0;
+}
+
+/* Square outline social buttons */
+/* .socials {
+    display: flex;
+    gap: .75rem;
+}
+
+.socials a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    transition: border-color .2s;
+}
+
+.socials a:hover {
+    border-color: var(--yellow);
+} */
+
+/* Yellow column headings */
+.site-footer h4 {
+    font-family: var(--font-heading);
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-list li {
+    margin-bottom: .9rem;
+}
+
+.footer-list a:hover {
+    color: var(--yellow);
+}
+
+/* Bottom bar: 3 items spread across */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.disclaimer {
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: center;
+    max-width: 480px;
+    opacity: .8;
+}
+
+
+
+/* Media Queries */
+
+
+/* Need to work on Nav Responsive begins to break down around 830px */
+
+/* ===== NAV media queries ===== */
+
+/* Nav large desktops */
+@media (min-width: 1800px) {
+    .site-header .nav-inner {
+        padding: 1.5rem 5rem;
+        gap: 3rem;
+        /* background-color: red; */
+    }
+
+    .site-nav {
+        flex: 1;
+        justify-content: center;
+        gap: 3rem;
+    }
+
+    .site-nav a {
+        font-size: 1.4rem;
+        white-space: nowrap;
+    }
+
+    .nav-cta {
+        font-size: 1.3rem;
+        padding: 1rem 2rem;
+        white-space: nowrap;
+    }
+}
+
+
+/* Nav desktop: logo left, links centered, button far right */
+@media (min-width: 1281px) {
+    .site-nav {
+        flex: 1;
+    }
+
+    /* empty space before Home pushes links toward the middle */
+    .site-nav a:first-child {
+        margin-left: auto;
+    }
+
+    /* empty space before the button pushes it to the right edge */
+    .nav-cta {
+        margin-left: auto;
+    }
+}
+
+
+
+
+/* ---------- TABLET & PHONE: collapse into a dropdown ---------- */
+@media (max-width: 1280px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    /* show the hamburger */
+
+    .site-nav {
+        display: none;
+        /* links hidden until menu opens */
+        position: absolute;
+        top: 84px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        /* stack links vertically */
+        gap: 0;
+        background: var(--navy);
+        padding: 1rem 1.25rem 1.5rem;
+    }
+
+    .site-nav.open {
+        display: flex;
+    }
+
+    /* JS adds "open" when the hamburger is clicked */
+
+    .site-nav a {
+        width: 100%;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .site-nav a.active {
+        border-bottom-color: var(--yellow);
+    }
+
+    .site-nav a.btn {
+        margin-top: 1rem;
+        text-align: center;
+    }
+}
+
+
+/* Hero section responsiveness */
+
+
+/* ---------- Hero LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+
+    /* pull the text in from the left edge */
+    .hero-content {
+        padding-left: 8rem;
+        max-width: 1100px;
+    }
+
+    .hero h1 {
+        font-size: 9rem;
+    }
+
+    .hero p {
+        font-size: 1.6rem;
+        max-width: 800px;
+    }
+
+    .hero-buttons .btn {
+        font-size: 1.15rem;
+        padding: 1.1rem 2.2rem;
+    }
+
+    .hero-badge {
+        font-size: 1rem;
+        padding: 1.5rem 3rem;
+    }
+}
+
+/* ---------- PHONE ---------- */
+@media (max-width: 800px) {
+    .hero-content {
+        padding: 3rem 1.25rem 6rem;
+    }
+
+    /* extra bottom room for the badge */
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* full-width buttons */
+    .hero-badge {
+        left: 0;
+        text-align: center;
+        padding: 1rem;
+        font-size: .7rem;
+    }
+}
+
+/* Who We Are + hours responsiveness */
+
+/* ---------- Who We Are LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .about-hours {
+        padding: 8rem 0;
+    }
+
+    .about-grid {
+        width: min(100% - 5rem, 1900px);
+        gap: 6rem;
+    }
+
+    .about-grid h2 {
+        font-size: 5rem;
+    }
+
+    .about-grid p {
+        font-size: 1.35rem;
+    }
+
+    .hours-card {
+        padding: 3rem;
+    }
+
+    .hours-head h3 {
+        font-size: 2.25rem;
+    }
+}
+
+
+
+@media (max-width: 900px) {
+    .about-hours {
+        padding: 4rem 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        width: min(100% - 2.5rem, 1200px);
+    }
+
+    .hours-card {
+        padding: 1.75rem;
+    }
+
+    .hours-head h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Services Section Responsiveness */
+
+
+
+/* ---------- Services LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .services {
+        padding: 8rem 0;
+    }
+
+    .card-grid {
+        max-width: 1600px;
+        margin: 0 auto;
+        gap: 6rem;
+    }
+
+    .service-card {
+        padding: 3.5rem;
+    }
+
+    .service-card h3 {
+        font-size: 2.6rem;
+    }
+
+    .service-card p {
+        font-size: 1.25rem;
+    }
+
+    .services h2 {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .services {
+        padding: 4rem 0;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .service-card {
+        padding: 2rem;
+    }
+}
+
+
+/* CTA Band Responsiveness */
+
+
+
+/* ---------- CTA band LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .cta-band {
+        padding: 6rem 0;
+    }
+
+    /* same width as the service cards so edges line up */
+    .cta-inner {
+        max-width: 1600px;
+        width: calc(100% - 5rem);
+        margin: 0 auto;
+        justify-content: space-between;
+    }
+
+    .cta-inner h2 {
+        font-size: 5.5rem;
+    }
+
+    .cta-inner .btn {
+        font-size: 1.3rem;
+        padding: 1.4rem 3rem;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .cta-band {
+        padding: 3.5rem 0;
+    }
+
+    .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-inner .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* Footer Responsiveness */
+
+
+
+
+/* ---------- Footer LARGE DESKTOP ---------- */
+@media (min-width: 1800px) {
+    .site-footer {
+        padding-top: 6rem;
+    }
+
+    .footer-grid,
+    .footer-bottom {
+        max-width: 1900px;
+        width: calc(100% - 5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-grid {
+        gap: 5rem;
+    }
+
+    .footer-grid h4 {
+        font-size: 1.6rem;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Tablet: 2x2 columns ---------- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Phone: 1 column, stacked bottom bar ---------- */
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 3.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

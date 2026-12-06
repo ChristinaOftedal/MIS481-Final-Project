@@ -30,3 +30,59 @@
 //
 // Check: 3 x 60-minute hitting lessons gives the right total; empty and 0 show
 // your message.
+
+document.addEventListener("DOMContentLoaded", function () {
+  const serviceInput = document.getElementById("calc-service");
+  const lengthInput = document.getElementById("calc-length");
+  const sessionsInput = document.getElementById("calc-sessions");
+  const totalOutput = document.getElementById("calc-total");
+  const errorMessage = document.getElementById("calc-error");
+
+  const prices = {
+    cage: {
+      30: 25,
+      60: 40
+    },
+    hitting: {
+      30: 45,
+      60: 70
+    },
+    pitching: {
+      30: 75,
+      60: 75
+    }
+  };
+
+  function updateTotal() {
+    const service = serviceInput.value;
+    const sessionLength = Number(lengthInput.value);
+    const numberOfSessions = Number(sessionsInput.value);
+
+    errorMessage.textContent = "";
+
+    if (
+      !Number.isInteger(numberOfSessions) ||
+      numberOfSessions < 1 ||
+      numberOfSessions > 20
+    ) {
+      totalOutput.textContent = "$0.00";
+      errorMessage.textContent =
+        "Please enter between 1 and 20 sessions.";
+      return;
+    }
+
+    const price = prices[service][sessionLength];
+    const total = price * numberOfSessions;
+
+    totalOutput.textContent = total.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+  }
+
+  serviceInput.addEventListener("change", updateTotal);
+  lengthInput.addEventListener("change", updateTotal);
+  sessionsInput.addEventListener("input", updateTotal);
+
+  updateTotal();
+});
