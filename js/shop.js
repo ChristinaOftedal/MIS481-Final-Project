@@ -1,36 +1,3 @@
-// shop.js - Role 2 (Business analyst)
-// Pro Shop on shop.html. Keep it simple. Nothing here is written yet.
-// Demo only: no real checkout or payment.
-//
-// Reserved IDs / classes (you add these to shop.html):
-//   .chip           - category buttons, each with data-category="all", "bats", "gloves" ...
-//   #product-list   - empty <div class="grid"> where product cards go
-//   #cart-count     - text like "0 items"
-//
-// ----------------------------------------------------------------
-// STEP 1 - The data
-//   - Create a constant array named PRODUCTS; each product has name, category, price
-//     (generic product names, not real brand names; at least 6 products)
-//
-// STEP 2 - Show products
-//   - Write renderProducts(category): if category is "all" use every product,
-//     otherwise PRODUCTS.filter(...) by category; build a card for each into
-//     #product-list (name, category, price, an "Add to cart" button)
-//   - Call renderProducts('all') on page load
-//
-// STEP 3 - Category buttons
-//   - Add a click listener to each .chip that calls renderProducts with the
-//     button's dataset.category, and moves the "active" class to that button
-//
-// STEP 4 - Cart counter
-//   - Keep a variable itemsInCart = 0
-//   - Because the buttons are re-created every time, listen for clicks on
-//     #product-list and check event.target.closest('.add-to-cart')
-//   - Add 1 and update #cart-count
-//
-// Check: each category shows the right products, and the counter goes up.
-
-
 /* ==========================================================
    BRICKYARD CAGES - PRO SHOP
    Role 2: Business Analyst
@@ -40,33 +7,9 @@
    - Add to cart
    - View shopping cart
    - Increase/decrease quantities
-   - Remove products
+   - Remove products / clear cart
    - Automatic subtotal and total
-
-   Demo only. No real checkout or payment.
    ========================================================== */
-
-
-// STEP 1 - PRODUCT DATA
-
-
-/* ==========================================================
-   BRICKYARD CAGES - PRO SHOP
-   Role 2: Business Analyst
-
-   Features:
-   - Product categories
-   - Add to cart
-   - View shopping cart
-   - Increase/decrease quantities
-   - Remove products
-   - Automatic subtotal and total
-
-   Demo only. No real checkout or payment.
-   ========================================================== */
-
-
-// STEP 1 - PRODUCT DATA
 
 const PRODUCTS = [
   {
@@ -167,6 +110,12 @@ const cartItemsContainer = document.getElementById("cart-items");
 const cartSubtotal = document.getElementById("cart-subtotal");
 const cartTotal = document.getElementById("cart-total");
 
+const checkoutButton = document.getElementById("checkout-button");
+const clearCartButton = document.getElementById("clear-cart");
+const checkoutMessage = document.getElementById("checkout-message");
+
+const DEMO_NOTE = "Demo only. No actual checkout or payment processing.";
+
 
 // Stop if the required shop HTML is missing.
 
@@ -250,8 +199,10 @@ if (
       .map(createProductCard)
       .join("");
 
-    productCount.textContent =
-      `Showing ${visibleProducts.length} product${visibleProducts.length === 1 ? "" : "s"}`;
+    if (productCount) {
+      productCount.textContent =
+        `Showing ${visibleProducts.length} product${visibleProducts.length === 1 ? "" : "s"}`;
+    }
   }
 
 
@@ -333,7 +284,7 @@ if (
     if (cart.size === 0) {
 
       cartItemsContainer.innerHTML =
-        "<p>Your cart is empty. Add some gear to get started!</p>";
+        '<p class="cart-empty">🛒 Your cart is empty. Add some gear to get started!</p>';
 
     } else {
 
@@ -350,6 +301,10 @@ if (
           return `
             <div class="shop-cart-item">
 
+              <div class="cart-thumb ${product.tone}" aria-hidden="true">
+                ${product.art}
+              </div>
+
               <div class="shop-cart-product">
 
                 <h3>${product.name}</h3>
@@ -362,25 +317,30 @@ if (
 
               <div class="shop-cart-controls">
 
-                <button
-                  type="button"
-                  data-cart-action="decrease"
-                  data-product-id="${id}"
-                  aria-label="Decrease quantity">
-                  −
-                </button>
+                <div class="qty-stepper">
 
-                <span>${quantity}</span>
+                  <button
+                    type="button"
+                    data-cart-action="decrease"
+                    data-product-id="${id}"
+                    aria-label="Decrease quantity">
+                    −
+                  </button>
+
+                  <span>${quantity}</span>
+
+                  <button
+                    type="button"
+                    data-cart-action="increase"
+                    data-product-id="${id}"
+                    aria-label="Increase quantity">
+                    +
+                  </button>
+
+                </div>
 
                 <button
-                  type="button"
-                  data-cart-action="increase"
-                  data-product-id="${id}"
-                  aria-label="Increase quantity">
-                  +
-                </button>
-
-                <button
+                  class="cart-remove"
                   type="button"
                   data-cart-action="remove"
                   data-product-id="${id}">
@@ -473,7 +433,28 @@ if (
   });
 
 
-  // STEP 13 - INITIAL PAGE LOAD
+  // STEP 13 - CLEAR CART AND DEMO CHECKOUT
+
+  if (clearCartButton) {
+    clearCartButton.addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+      if (checkoutMessage) checkoutMessage.textContent = DEMO_NOTE;
+    });
+  }
+
+  if (checkoutButton) {
+    checkoutButton.addEventListener("click", () => {
+      if (!checkoutMessage) return;
+
+      checkoutMessage.textContent = cart.size === 0
+        ? "Your cart is empty. Add some gear first!"
+        : "Thanks! This is a class demo, so no order was placed and no payment was taken.";
+    });
+  }
+
+
+  // STEP 14 - INITIAL PAGE LOAD
 
   renderProducts("all");
 
