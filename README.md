@@ -1,45 +1,47 @@
 # Brickyard Cages Website Redesign (MIS 481, Project 2)
 
-Academic redesign concept of [The Brickyard Cages](https://www.brickyardcages.com/), an indoor baseball and softball batting cage facility in San Diego. **Not affiliated with The Brickyard Cages.** No real bookings, payments or personal data are collected.
+Academic redesign concept of [The Brickyard Cages](https://www.brickyardcages.com/)
+
+For our MIS 481 final project, we redesigned the website for [The Brickyard Cages](https://www.brickyardcages.com/), an indoor batting cage facility in San Diego. This is a class project and isn't connected to the real business. No real bookings, payments or personal info are collected.
 
 **Live site:** (add Netlify URL)
 **Design reference:** our team's Figma Make prototype
-**Colors:** maroon, navy blue, baby blue, white and black
+**Colors:** navy, maroon, yellow, baby blue and white
 
 ## How this repo is set up
-The shared header, footer, colors and fonts are done. Every page has `TODO` comments saying what goes in each section, and every JavaScript file has step-by-step instructions. Each owner builds their own files on their own branch. See the team doc for roles, naming rules and deadlines.
+Each team member owns their page's HTML, CSS and JavaScript and works on their own branch, then opens a pull request into `main`. The shared header and footer styles live in `css/home.css`, which every page links to.
 
 ## Pages
-| Page | File | Owner |
+| Page | Files | Owner |
 | --- | --- | --- |
-| Project overview | `index.html` | Role 1 |
-| Home | `home.html` | Role 3 |
-| The Dugout (about, coaches, FAQ) | `about.html` | Role 2 |
-| Lessons & Camps (rates, calculator, camps) | `services.html` | Role 4 (camp cards: Role 1) |
-| Pro Shop | `shop.html` | Role 2 |
-| Book & Contact | `book.html` | Role 5 |
+| Project overview | `index.html`, `css/index.css`, `js/index.js` | Christina Oftedal |
+| About / The Dugout (story, coaches, FAQ) | `about.html`, `css/about.css`, `js/about.js` | Christina Oftedal |
+| Home | `home.html`, `css/home.css`, `js/home.js` | Jordan |
+| Lessons & Camps (rates, calculator, camps) | `services.html`, `css/services.css`, `js/calculator.js`, `js/camps.js` | Owen |
+| Pro Shop | `shop.html`, `css/shop.css`, `js/shop.js` | Ahmed Abdi |
+| Book & Contact | `book.html`, `css/book.css`, `js/booking.js` | Brennan |
 
 ## Main technology enhancement
-**Online booking flow** (demo mode) on `book.html`: validates the visitor's details and shows a confirmation, replacing the old "call to prepay & register" process.
+**Online booking flow** (demo mode) on `book.html`: checks the visitor's details and shows a confirmation, replacing the old "call to prepay" process.
 
 ## Interactive features (JavaScript)
-- `js/booking.js` – online booking flow with validation (Role 5)
-- `js/calculator.js` – price calculator (Role 4)
-- `js/camps.js` – camp filter by age and month (Role 1)
-- `js/faq.js` – FAQ accordion (Role 2)
-- `js/shop.js` – product filter and cart counter (Role 2)
-- `js/main.js` – mobile menu, sticky Book/Call bar, auto copyright year (Role 3)
+- `js/booking.js` – online booking flow with validation
+- `js/calculator.js` – price calculator
+- `js/camps.js` – camp filter by age and month
+- `js/about.js` – FAQ accordion
+- `js/shop.js` – product filter and cart counter
+- Every page – mobile menu and auto-updating copyright year
 
 ## Team
-| Role | Name | Branch |
-| --- | --- | --- |
-| Project manager / GitHub coordinator | Christina Oftedal | christina-overview-camps |
-| Business analyst / UX researcher | | |
-| UX/UI designer | | |
-| Front-end developer | | |
-| Content, AI & quality specialist | | |
+| Role | Name |
+| --- | --- |
+| Project manager / GitHub coordinator | Christina Oftedal |
+| Business analyst / UX researcher | Ahmed Abdi |
+| UX/UI designer | Jordan |
+| Front-end developer | Owen |
+| Content, AI & quality specialist | Brennan |
 
 ## Credits
 - Fonts: Inter and Oswald from Google Fonts
-- Photos: (list your Unsplash or AI-generated image sources here)
+- Photos: Unsplash
 - AI use is logged in `docs/ai-log.md`
