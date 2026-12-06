@@ -1,16 +1,28 @@
 
-    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap");
 
       :root {
-          --maroon: #6f262e;
-          --yellow: #edc64a;
-          --navy: #152440;
-          --cream: #f5f3ef;
-          --white: #ffffff;
-          --gray: #5a6475;
-          --font-heading: 'Oswald', sans-serif;
-          --font-body: 'Inter', sans-serif;
-      }
+        /* Services page colors */
+        --navy: #102945;
+        --navy-dark: #0d223a;
+        --gold: #f5c52b;
+        --burgundy: #861d2d;
+        --burgundy-dark: #741827;
+        --cream: #f7f6f1;
+        --muted: #69717b;
+        --line: #dfe2e5;
+        --soft-pink: #f9e9ea;
+
+        /* Navbar and footer colors */
+        --maroon: #6f262e;
+        --yellow: #edc64a;
+        --white: #ffffff;
+        --gray: #5a6475;
+
+        /* Matching fonts */
+        --font-heading: "Oswald", sans-serif;
+        --font-body: "Inter", sans-serif;
+    }
 
       * {
         box-sizing: border-box;
@@ -71,7 +83,7 @@
       h2,
       h3 {
         margin-top: 0;
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-weight: 700;
         text-transform: uppercase;
       }
@@ -247,7 +259,7 @@
         padding-top: 20px;
         border-top: 1px solid var(--line);
         color: var(--navy);
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-size: 35px;
         font-weight: 700;
         line-height: 1;
@@ -349,7 +361,7 @@
 
       .calculator-total output {
         color: var(--burgundy);
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-size: 38px;
       }
 
