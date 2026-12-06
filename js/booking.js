@@ -15,12 +15,33 @@ document.addEventListener("DOMContentLoaded", function () {
   setMinimumDate();
   preselectService();
 
-  bookingForm.addEventListener("submit", function (event) {
+  bookingForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearErrors();
 
-    if (validateBooking()) {
+    if (!validateBooking()) {
+      return;
+    }
+
+    const formData = new FormData(bookingForm);
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams(formData).toString()
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed.");
+      }
+
       showConfirmation();
+    } catch (error) {
+      console.error(error);
+      alert("There was a problem submitting your request. Please try again.");
     }
   });
 

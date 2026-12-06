@@ -638,7 +638,8 @@
           <h2>Request a Booking</h2>
           <p class="booking-description">Choose a service and your preferred date and time below.</p>
 
-          <form id="booking-form" novalidate>
+          <form id="booking-form" name="booking" method="POST" data-netlify="true" novalidate>
+            <input type="hidden" name="form-name" value="booking">
             <div class="form-group">
               <label for="booking-name">Full Name</label>
               <input type="text" id="booking-name" name="name" autocomplete="name" aria-describedby="booking-name-error">
