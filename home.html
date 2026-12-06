@@ -1,123 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <!-- Allows zoom (fixes problem 3). Don't add user-scalable=no. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Indoor Batting Cages in San Diego | Brickyard Cages Redesign</title>
-  <!-- TODO (Role 3 (UX/UI designer)): rewrite this description in your own words (one sentence, under 160 characters) -->
-  <meta name="description" content="Indoor batting cages, private lessons and youth camps for baseball and softball players in San Diego.">
-  <link rel="stylesheet" href="css/styles.css">
+  <title>Home | Brickyard Cages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-  <!--
-    PAGE OWNER: Role 3 (UX/UI designer)
-    The redesigned business homepage. Match the Figma Home page.
-    Rules: one <h1> per page, then <h2>/<h3> in order. Real alt text on every image.
-    Use the shared classes and reserved IDs from the team doc. Look at the Figma design for the layout.
-  -->
 
-  <!-- ===== SHARED HEADER (done) - identical on every page. Only Role 1 changes it,
-       on every page at once. The "active" class marks the current page. ===== -->
+<body>
+
+
+  <!-- ===== NAV BAR ===== -->
+
   <header class="site-header">
-    <div class="nav-inner">
-      <a href="home.html" class="logo" aria-label="Brickyard Cages redesign home">
-        <b>BRICKYARD</b>
-        <small>CAGES &middot; SAN DIEGO</small>
+
+    <div class="container nav-inner">
+
+      <!-- LOGO: yellow ring + name. Clicking it goes back home -->
+      <a href="home.html" class="logo">
+        <span class="logo-ring"></span>
+        <span class="logo-text">
+          <strong>BRICKYARD</strong>
+          <small>CAGES · SAN DIEGO</small>
+        </span>
       </a>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link">Project</a>
-        <a href="home.html" class="nav-link active" aria-current="page">Home</a>
-        <a href="about.html" class="nav-link">The Dugout</a>
-        <a href="services.html" class="nav-link">Lessons &amp; Camps</a>
-        <a href="shop.html" class="nav-link">Pro Shop</a>
-        <a href="book.html" class="nav-link">Book &amp; Contact</a>
+
+      <!-- HAMBURGER BUTTON: only visible on phones/tablets (CSS hides it on desktop).
+         aria-label and aria-expanded help screen readers. -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span> <!-- the 3 lines -->
+      </button>
+
+      <!-- NAV LINKS: one link per page on the site -->
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html"> Project</a>
+        <a href="home.html" class="active">Home</a> <!-- "active" = current page, gets the yellow underline -->
+        <a href="about.html">The Dugout</a>
+        <a href="services.html">Lessons &amp; Camps</a>
+        <a href="book.html">Contact</a>
+        <a href="shop.html">Pro Shop</a>
+        <a href="book.html" class="btn btn-yellow nav-cta">Book a Cage</a> <!-- yellow button on the right -->
       </nav>
-      <div class="nav-actions">
-        <a href="book.html?service=cage" class="btn btn-blue">Book a Cage</a>
-        <!-- Hidden until Role 3 builds the mobile menu (styles.css NAV TODO + main.js step 2) -->
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
+
     </div>
   </header>
 
   <main>
-    <!-- ===== SECTION: Hero ===== -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <!-- TODO:
-             - Full-width background photo with a dark navy overlay (Unsplash photo, credit it in the README)
-             - Small baby-blue label above the title
-             - Short paragraph: what Brickyard offers and who it's for
-             - Three buttons (fixes problem 1):
-                 Rent a Cage   -> book.html?service=cage     (.btn-primary)
-                 Book a Lesson -> book.html?service=hitting  (.btn-outline)
-                 Join a Camp   -> services.html#camps        (.btn-outline)
-        -->
-        <h1>Welcome to Brickyard Cages</h1>
+
+    <!-- ===== HERO ===== -->
+    <!-- Full-screen section with the background photo (set in CSS) -->
+    <section class="hero">
+      <!-- Dark overlay so the white text is readable on top of the photo -->
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <!-- Small yellow label above the headline -->
+        <p class="eyebrow">✦ San Diego's Home for Hitters</p>
+
+        <!-- Main headline. The span lets us color line 2 yellow -->
+        <h1 class="hero-title">
+          Welcome to<br>
+          <span>Brickyard Cages.</span>
+        </h1>
+
+        <p class="hero-text">
+          San Diego's home for hitters of every level. Step in, lock in, and level up your swing.
+        </p>
+
+        <!-- Two buttons side by side -->
+        <div class="hero-buttons">
+          <a href="book.html" class="btn btn-maroon">Book a Cage →</a>
+          <a href="services.html" class="btn btn-outline">View Lessons</a>
+        </div>
+      </div>
+
+      <!-- Yellow tag in the bottom-right corner -->
+      <div class="hero-badge">Est. 2012 · San Diego, CA</div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- ===== WHO WE ARE + HOURS ===== -->
+    <section class="about-hours">
+      <!-- Two columns: text on the left, hours card on the right -->
+      <div class="container about-grid">
+
+        <!-- LEFT: intro text -->
+        <div class="about-text">
+          <p class="eyebrow eyebrow-maroon">Who We Are</p>
+          <h2 class="section-title">A Place to Put in the Work.</h2>
+          <p class="lead">
+            No gimmicks. Just quality reps, great coaching, and a community that loves the game.
+            From first swings to varsity seasons, Brickyard is where San Diego hitters get better.
+          </p>
+          <!-- Two small checkmark highlights -->
+          <ul class="checks">
+            <li>Locally owned</li>
+            <li>All skill levels</li>
+          </ul>
+        </div>
+
+        <!-- RIGHT: hours card -->
+        <div class="hours-card">
+          <div class="hours-head">
+            <h3>🕒 Today's Hours</h3>
+            <!-- JS fills in "Open Now" or "Closed" and the color -->
+            <span class="status" id="open-status">Open Now</span>
+          </div>
+
+          <!-- data-day = day number JS uses (0 = Sunday ... 6 = Saturday) -->
+          <ul class="hours-list" id="hours-list">
+            <li data-day="1"><span>Monday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="2"><span>Tuesday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="3"><span>Wednesday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="4"><span>Thursday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="5"><span>Friday</span><strong>12:00 PM – 9:00 PM</strong></li>
+            <li data-day="6"><span>Saturday</span><strong>9:00 AM – 7:00 PM</strong></li>
+            <li data-day="0"><span>Sunday</span><strong>9:00 AM – 7:00 PM</strong></li>
+          </ul>
+
+          <a href="book.html" class="btn btn-navy btn-block">Plan Your Visit →</a>
+        </div>
+
       </div>
     </section>
-    <!-- ===== SECTION: Who we are + hours card ===== -->
-    <section class="section" id="intro">
+
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services">
       <div class="container">
-        <!-- TODO:
-             - Left: .eyebrow label, <h2>, a short paragraph about the facility in your own words
-             - Right: hours card with the real hours: Mon 12pm-7pm, Tue-Fri 12pm-8pm, Sat-Sun 10am-5pm
-             - Inside the hours card: tap-to-call link <a href="tel:+16192990282">(619) 299-0282</a>
-        -->
+
+        <!-- Centered heading -->
+        <div class="section-head">
+          <p class="eyebrow eyebrow-maroon">Everything You Need</p>
+          <h2 class="section-title">Your Game. Your Next Level.</h2>
+          <p class="lead">Train, learn, and gear up—all under one roof.</p>
+        </div>
+
+        <!-- 3 cards in a grid -->
+        <div class="card-grid">
+
+          <!-- CARD 1 -->
+          <article class="service-card">
+            <div class="card-top">
+              <div class="card-icon">⚾️</div> <!-- icon in the pink box -->
+              <span class="card-num">01</span> <!-- big faded number -->
+            </div>
+            <h3>Cage Rentals</h3>
+            <p>Six pro-grade tunnels for baseball and softball.</p>
+            <a href="book.html" class="card-link">Reserve a Lane →</a>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="service-card">
+            <div class="card-top">
+              <div class="card-icon">🏟️</div>
+              <span class="card-num">02</span>
+            </div>
+            <h3>Lessons &amp; Camps</h3>
+            <p>Personal coaching and high-energy youth camps.</p>
+            <a href="services.html" class="card-link">Explore Programs →</a>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="service-card">
+            <div class="card-top">
+              <div class="card-icon">🛒</div>
+              <span class="card-num">03</span>
+            </div>
+            <h3>Pro Shop</h3>
+            <p>Bats, gloves, grips, and gear selected by coaches.</p>
+            <a href="shop.html" class="card-link">Shop Gear →</a>
+          </article>
+
+        </div>
       </div>
     </section>
-    <!-- ===== SECTION: Services preview ===== -->
-    <section class="section section-light" id="services">
-      <div class="container">
-        <!-- TODO:
-             - <h2> heading, centered
-             - Three .card items in a .grid: Cage Rentals, Lessons & Camps, Pro Shop
-             - Each card: short description + a "Starting at $__" price (same prices as services.html) + link
-             - Add a note that prices are samples for this academic concept
-        -->
-      </div>
-    </section>
-    <!-- ===== SECTION: Call-to-action band ===== -->
+
+
+
+    <!-- ===== CTA BAND ===== -->
     <section class="cta-band">
-      <div class="container">
-        <!-- TODO: maroon strip with a short <h2> ("See you in the cages") and a .btn-blue link to book.html -->
+      <!-- Text on the left, button on the right -->
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow eyebrow-light">Ready When You Are</p>
+          <h2 class="cta-title">See You in the Cages.</h2>
+        </div>
+        <a href="book.html" class="btn btn-yellow btn-lg">Book Your Time →</a>
       </div>
     </section>
   </main>
 
-  <!-- ===== SHARED FOOTER (done) - identical on every page. #year is filled by main.js (Role 3, step 1). ===== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="home.html" class="logo"><b>BRICKYARD</b><small>CAGES &middot; SAN DIEGO</small></a>
-        <p>Built for hitters. Powered by San Diego.</p>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+
+      <!-- 4 columns -->
+      <div class="footer-grid">
+
+        <!-- Col 1: logo, tagline, social buttons -->
+        <div>
+          <a href="home.html" class="logo">
+            <span class="logo-ring"></span>
+            <span class="logo-text">
+              <strong>BRICKYARD</strong>
+              <small>CAGES · SAN DIEGO</small>
+            </span>
+          </a>
+          <p class="footer-tag">Built for hitters. Powered by San Diego.</p>
+          <!-- <div class="socials">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Share">🔗</a>
+          </div> -->
+        </div>
+
+        <!-- Col 2: address + phone -->
+        <div>
+          <h4>Visit the Yard</h4>
+          <ul class="footer-list">
+            <li>📍 5355 Grant St, San Diego, CA 92110</li>
+            <li>📞 <a href="tel:+16192990282">(619) 299-0282</a></li> <!-- tel: = tap to call on phones -->
+          </ul>
+        </div>
+
+        <!-- Col 3: hours -->
+        <div>
+          <h4>Hours</h4>
+          <ul class="footer-list">
+            <li>Mon–Fri: 12pm–9pm</li>
+            <li>Sat–Sun: 9am–7pm</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: quick links -->
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-list">
+            <li><a href="services.html">Lessons &amp; Camps</a></li>
+            <li><a href="shop.html">Pro Shop</a></li>
+            <li><a href="book.html">Book a Cage</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Visit the yard</h2>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=5355+Grant+St+San+Diego+CA+92110" target="_blank" rel="noopener">5355 Grant St, San Diego, CA 92110</a>
-        <a href="tel:+16192990282">(619) 299-0282</a>
+
+      <!-- Bottom bar: copyright + disclaimer + slogan -->
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Brickyard Cages</p>
+        <p class="disclaimer">
+          Academic redesign concept for MIS 481. Not the official website of, or affiliated with, Brickyard Cages.
+        </p>
+        <p>Play Hard. Train Smart.</p>
       </div>
-      <div>
-        <h2>Hours</h2>
-        <p>Mon: 12pm&ndash;7pm</p>
-        <p>Tue&ndash;Fri: 12pm&ndash;8pm</p>
-        <p>Sat&ndash;Sun: 10am&ndash;5pm</p>
-      </div>
-      <div>
-        <h2>Quick links</h2>
-        <a href="services.html">Lessons &amp; Camps</a>
-        <a href="shop.html">Pro Shop</a>
-        <a href="book.html">Book a Cage</a>
-        <a href="index.html">About this project</a>
-      </div>
-    </div>
-    <div class="footer-bottom container">
-      <span>Academic redesign concept for MIS 481. Not affiliated with The Brickyard Cages.</span>
-      <span>&copy; <span id="year"></span> MIS 481 Project 2 Team</span>
+
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
+
 </html>
