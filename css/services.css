@@ -759,6 +759,7 @@
     }
 
 
+
 /* 4 columns; first one is wider for the logo */
 .footer-grid {
     display: grid;
@@ -829,5 +830,60 @@
     text-align: center;
     max-width: 480px;
     opacity: .8;
+}
+
+@media (min-width: 1800px) {
+    .site-footer {
+        padding-top: 6rem;
+    }
+
+    .footer-grid,
+    .footer-bottom {
+        max-width: 1900px;
+        width: calc(100% - 5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-grid {
+        gap: 5rem;
+    }
+
+    .footer-grid h4 {
+        font-size: 1.6rem;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Tablet: 2x2 columns ---------- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Phone: 1 column, stacked bottom bar ---------- */
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 3.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
