@@ -9,3 +9,7 @@ Everyone adds a row whenever they use AI (Copilot, Claude, ChatGPT, Figma Make).
 | Nov 19, 2026 | Christina | Claude | Shared header, footer and color variables, plus TODO comments and step-by-step instructions for each page and JS file | Reviewed; the team builds all page content and features |
 
 | Dec 2, 2026 | Christina | Claude | Content, CSS and FAQ JavaScript for about.html | Reviewed, fixed file links, tested FAQ and phone layout |
+
+
+
+| Owen | ChatGPT | HTML, CSS, JS| Assisted in helping me fix issues |
