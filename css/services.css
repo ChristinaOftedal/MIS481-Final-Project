@@ -1,7 +1,8 @@
 
-    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap");
 
       :root {
+        /* Services page colors */
         --navy: #102945;
         --navy-dark: #0d223a;
         --gold: #f5c52b;
@@ -11,7 +12,17 @@
         --muted: #69717b;
         --line: #dfe2e5;
         --soft-pink: #f9e9ea;
-      }
+
+        /* Navbar and footer colors */
+        --maroon: #6f262e;
+        --yellow: #edc64a;
+        --white: #ffffff;
+        --gray: #5a6475;
+
+        /* Matching fonts */
+        --font-heading: "Oswald", sans-serif;
+        --font-body: "Inter", sans-serif;
+    }
 
       * {
         box-sizing: border-box;
@@ -31,12 +42,28 @@
       a {
         color: inherit;
       }
+      *,
+      *::before,
+      *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+
+      a {
+          color: inherit;
+          text-decoration: none;
+      }
+
+      ul {
+          list-style: none;
+      }
 
       /* Shared page layout */
 
       .container {
-        width: min(calc(100% - 64px), 1440px);
-        margin: 0 auto;
+          width: min(100% - 2.5rem, 1200px);
+          margin-inline: auto;
       }
 
       .section {
@@ -56,7 +83,7 @@
       h2,
       h3 {
         margin-top: 0;
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-weight: 700;
         text-transform: uppercase;
       }
@@ -232,7 +259,7 @@
         padding-top: 20px;
         border-top: 1px solid var(--line);
         color: var(--navy);
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-size: 35px;
         font-weight: 700;
         line-height: 1;
@@ -334,7 +361,7 @@
 
       .calculator-total output {
         color: var(--burgundy);
-        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-family: "Oswald", Impact, sans-serif;
         font-size: 38px;
       }
 
@@ -557,5 +584,306 @@
         }
       }
 
+      .site-header {
+        background: var(--navy);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        /* sits above everything else on the page */
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
 
- 
+    /* Lays out logo, links, and button in one row */
+    .nav-inner {
+        display: flex;
+        align-items: center;
+        /* vertically center everything */
+        justify-content: space-between;
+        height: 84px;
+    }
+
+    .site-header .nav-inner {
+        width: 100%;
+        max-width: none;
+        padding: 0 3rem;
+        /* gap from the screen edges; lower it to push the logo further left */
+    }
+
+    /* ---------- Logo ---------- */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        color: var(--white);
+    }
+
+    /* Outer yellow ring */
+    .logo-ring {
+        width: 46px;
+        height: 46px;
+        border: 3px solid var(--yellow);
+        border-radius: 50%;
+        /* 50% turns a square into a circle */
+        position: relative;
+    }
+
+    /* Yellow dot in the center (::after adds a shape without extra HTML) */
+    .logo-ring::after {
+        content: "";
+        position: absolute;
+        inset: 15px;
+        /* how far the dot sits in from the ring's edges */
+        background: var(--yellow);
+        border-radius: 50%;
+    }
+
+    .logo-text strong {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 1.7rem;
+        line-height: 1;
+        letter-spacing: .02em;
+    }
+
+    .logo-text small {
+        font-size: .65rem;
+        letter-spacing: .22em;
+        color: #b8c0d0;
+        font-weight: 600;
+    }
+
+    /* ---------- Links ---------- */
+    .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 2.25rem;
+    }
+
+    .site-nav a {
+        color: var(--white);
+        font-weight: 600;
+        padding: 1.85rem 0;
+        /* tall padding so the underline sits at the bottom of the bar */
+        border-bottom: 3px solid transparent;
+        /* invisible until hover/active */
+    }
+
+    /* Yellow underline on hover and on the current page */
+    .site-nav a:hover,
+    .site-nav a.active {
+        border-bottom-color: var(--yellow);
+    }
+
+    /* ---------- Buttons (reused later in the hero and CTA) ---------- */
+    .btn {
+        display: inline-block;
+        padding: .9rem 1.6rem;
+        border-radius: 6px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        transition: filter .2s;
+        /* smooth hover effect */
+    }
+
+    .btn:hover {
+        filter: brightness(1.08);
+    }
+
+    .btn-yellow {
+        background: var(--yellow);
+        color: var(--navy) !important;
+    }
+
+    .site-nav a.btn {
+        border-bottom: none;
+        padding: .9rem 1.6rem;
+    }
+
+    .site-footer {
+    background: var(--navy);
+    color: #b8c0d0;
+    padding: 5rem 0 2rem;
+}
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+  }
+
+  .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      margin: 5px 0;
+      background: var(--white);
+      border-radius: 2px;
+  }
+
+    @media (max-width: 1280px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        .site-nav {
+            display: none;
+            position: absolute;
+            top: 84px;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            gap: 0;
+            background: var(--navy);
+            padding: 1rem 1.25rem 1.5rem;
+        }
+
+        .site-nav.open {
+            display: flex;
+        }
+
+        .site-nav a {
+            width: 100%;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .site-nav a.active {
+            border-bottom-color: var(--yellow);
+        }
+
+        .site-nav a.btn {
+            margin-top: 1rem;
+            text-align: center;
+        }
+    }
+
+
+
+/* 4 columns; first one is wider for the logo */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    /* thin divider line */
+}
+
+.footer-tag {
+    margin: 1.5rem 0;
+}
+
+/* Square outline social buttons */
+/* .socials {
+    display: flex;
+    gap: .75rem;
+}
+
+.socials a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    transition: border-color .2s;
+}
+
+.socials a:hover {
+    border-color: var(--yellow);
+} */
+
+/* Yellow column headings */
+.site-footer h4 {
+    font-family: var(--font-heading);
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-list li {
+    margin-bottom: .9rem;
+}
+
+.footer-list a:hover {
+    color: var(--yellow);
+}
+
+/* Bottom bar: 3 items spread across */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.disclaimer {
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: center;
+    max-width: 480px;
+    opacity: .8;
+}
+
+@media (min-width: 1800px) {
+    .site-footer {
+        padding-top: 6rem;
+    }
+
+    .footer-grid,
+    .footer-bottom {
+        max-width: 1900px;
+        width: calc(100% - 5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-grid {
+        gap: 5rem;
+    }
+
+    .footer-grid h4 {
+        font-size: 1.6rem;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Tablet: 2x2 columns ---------- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Phone: 1 column, stacked bottom bar ---------- */
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 3.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
