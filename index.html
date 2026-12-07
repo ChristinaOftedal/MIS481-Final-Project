@@ -1,59 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Allows zoom (fixes problem 3). Don't add user-scalable=no. -->
+  <!-- zoom stays on (problem 3) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Overview | Brickyard Cages Redesign</title>
-  <!-- TODO (Role 1 (Project manager)): rewrite this description in your own words (one sentence, under 160 characters) -->
-   <meta name="description" content="MIS 481 team project: our redesign of The Brickyard Cages website, a San Diego indoor batting cage and training facility.">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="MIS 481 team project: our redesign of The Brickyard Cages website, a San Diego indoor batting cage and training facility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- nav + footer styles are in home.css -->
+  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
-<body>
-  <!--
-    PAGE OWNER: Role 1 (Project manager)
-    Academic landing page: explains the business, the problems, our fixes and the team.
-    Rules: one <h1> per page, then <h2>/<h3> in order. Real alt text on every image.
-    Use the shared classes and reserved IDs from the team doc. Look at the Figma design for the layout.
-  -->
 
-  <!-- ===== SHARED HEADER (done) - identical on every page. Only Role 1 changes it,
-       on every page at once. The "active" class marks the current page. ===== -->
+<body>
+
+  <!-- header (same on every page) -->
   <header class="site-header">
-    <div class="nav-inner">
-      <a href="home.html" class="logo" aria-label="Brickyard Cages redesign home">
-        <b>BRICKYARD</b>
-        <small>CAGES &middot; SAN DIEGO</small>
+    <div class="container nav-inner">
+
+      <a href="home.html" class="logo">
+        <span class="logo-ring"></span>
+        <span class="logo-text">
+          <strong>BRICKYARD</strong>
+          <small>CAGES · SAN DIEGO</small>
+        </span>
       </a>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link active" aria-current="page">Project</a>
-        <a href="home.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">The Dugout</a>
-        <a href="services.html" class="nav-link">Lessons &amp; Camps</a>
-        <a href="shop.html" class="nav-link">Pro Shop</a>
-        <a href="book.html" class="nav-link">Book &amp; Contact</a>
+
+      <!-- hamburger, only shows on mobile -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" class="active">Project</a>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Lessons &amp; Camps</a>
+        <a href="book.html">Contact</a>
+        <a href="shop.html">Pro Shop</a>
+        <a href="book.html" class="btn btn-yellow nav-cta">Book a Cage</a>
       </nav>
-      <div class="nav-actions">
-        <a href="book.html?service=cage" class="btn btn-blue">Book a Cage</a>
-        <!-- Hidden until Role 3 builds the mobile menu (styles.css NAV TODO + main.js step 2) -->
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
+
     </div>
   </header>
 
   <main>
-    <!-- ===== PAGE BANNER ===== -->
+    <!-- banner -->
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">MIS 481 &middot; Project 2</span>
         <h1>Brickyard Cages Website Redesign</h1>
-        <p>The Brickyard Cages is an indoor baseball and softball batting cage and training facility in San Diego. Our team studied its current website and built a redesign that fixes five real problems.</p>
+        <p>Brickyard Cages is an indoor batting cage and training facility for baseball and softball players in San Diego. Our team redesigned the website to address 5 main problems.</p>
       </div>
     </section>
 
-    <!-- ===== BEFORE AND AFTER ===== -->
+    <!-- before / after -->
     <section class="section" id="compare">
       <div class="container">
         <span class="eyebrow">Before and after</span>
@@ -67,13 +70,13 @@
           <article class="card card-redesign">
             <h3>Our redesign</h3>
             <p>Six connected pages built with HTML, CSS and JavaScript.</p>
-            <a class="btn btn-blue" href="home.html">View the redesign</a>
+            <a class="btn btn-yellow" href="home.html">View the redesign</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== PROBLEMS AND OUR FIXES ===== -->
+    <!-- problems + fixes -->
     <section class="section section-light" id="problems">
       <div class="container">
         <span class="eyebrow">What we fixed</span>
@@ -81,10 +84,10 @@
         <div class="problem-list">
           <article class="card problem-card">
             <span class="problem-number">01</span>
-            <h3>No online booking, hidden prices</h3>
+            <h3>No way to book online, prices are hidden</h3>
             <p><strong>The problem:</strong> The only way to book is to call and prepay. Cage rates aren't on the homepage, and the phone number isn't tap-to-call.</p>
-            <p><strong>Why it matters:</strong> Parents can't book after hours or compare prices, so they may go to a competitor.</p>
-            <p><strong>Our fix:</strong> An online booking flow, prices on every service, a price calculator, and tap-to-call links.</p>
+            <p><strong>Why it matters:</strong> Customers can't book after hours or compare prices, so they may go to a competitor.</p>
+            <p><strong>Our fix:</strong> An online booking page, prices listed for all cages and services, a price calculator, and tap-to-call links.</p>
           </article>
           <article class="card problem-card">
             <span class="problem-number">02</span>
@@ -95,14 +98,14 @@
           </article>
           <article class="card problem-card">
             <span class="problem-number">03</span>
-            <h3>Poor mobile use and accessibility</h3>
+            <h3>Hard to use on phones and not accessible</h3>
             <p><strong>The problem:</strong> Zoom is turned off on phones, no image has alt text, and the video has no title.</p>
             <p><strong>Why it matters:</strong> Visitors with low vision or screen readers can't use the site.</p>
             <p><strong>Our fix:</strong> Zoom allowed, alt text on every image, labeled form fields, and a mobile-friendly layout.</p>
           </article>
           <article class="card problem-card">
             <span class="problem-number">04</span>
-            <h3>Weak search and page structure</h3>
+            <h3>No meta description and poor page structure</h3>
             <p><strong>The problem:</strong> The page description is blank, and the "Contact Us" heading appears twice.</p>
             <p><strong>Why it matters:</strong> Search engines and screen readers get a messy, confusing outline of the page.</p>
             <p><strong>Our fix:</strong> A unique title and description on every page, one main heading per page, and headings in order.</p>
@@ -118,7 +121,7 @@
       </div>
     </section>
 
-    <!-- ===== MAIN TECHNOLOGY ENHANCEMENT ===== -->
+    <!-- main enhancement -->
     <section class="section" id="enhancement">
       <div class="container enhancement-grid">
         <div>
@@ -132,7 +135,7 @@
             <li><strong>Online booking flow</strong> &ndash; Book &amp; Contact</li>
             <li><strong>Price calculator</strong> &ndash; Lessons &amp; Camps</li>
             <li><strong>Camp filter by age and month</strong> &ndash; Lessons &amp; Camps</li>
-            <li><strong>FAQ accordion</strong> &ndash; The Dugout</li>
+            <li><strong>FAQ accordion</strong> &ndash; About</li>
             <li><strong>Product filter and cart counter</strong> &ndash; Pro Shop</li>
             <li><strong>Mobile menu</strong> &ndash; every page</li>
           </ul>
@@ -140,7 +143,7 @@
       </div>
     </section>
 
-    <!-- ===== OUR TEAM ===== -->
+    <!-- team -->
     <section class="section section-light" id="team">
       <div class="container">
         <span class="eyebrow">Our team</span>
@@ -171,38 +174,61 @@
     </section>
   </main>
 
-  <!-- ===== SHARED FOOTER (done) - identical on every page. #year is filled by main.js (Role 3, step 1). ===== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="home.html" class="logo"><b>BRICKYARD</b><small>CAGES &middot; SAN DIEGO</small></a>
-        <p>Built for hitters. Powered by San Diego.</p>
+  <!-- footer (same on every page) -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <a href="home.html" class="logo">
+            <span class="logo-ring"></span>
+            <span class="logo-text">
+              <strong>BRICKYARD</strong>
+              <small>CAGES · SAN DIEGO</small>
+            </span>
+          </a>
+          <p class="footer-tag">Built for hitters. Powered by San Diego.</p>
+        </div>
+
+        <div>
+          <h4>Visit the Yard</h4>
+          <ul class="footer-list">
+            <li>📍 5355 Grant St, San Diego, CA 92110</li>
+            <li>📞 <a href="tel:+16192990282">(619) 299-0282</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hours</h4>
+          <ul class="footer-list">
+            <li>Mon: 12pm–7pm</li>
+            <li>Tue–Fri: 12pm–8pm</li>
+            <li>Sat–Sun: 10am–5pm</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-list">
+            <li><a href="services.html">Lessons &amp; Camps</a></li>
+            <li><a href="shop.html">Pro Shop</a></li>
+            <li><a href="book.html">Book a Cage</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Visit the yard</h2>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=5355+Grant+St+San+Diego+CA+92110" target="_blank" rel="noopener">5355 Grant St, San Diego, CA 92110</a>
-        <a href="tel:+16192990282">(619) 299-0282</a>
+
+      <div class="footer-bottom">
+        <!-- year gets filled in by index.js -->
+        <p>© <span id="year"></span> Brickyard Cages</p>
+        <p class="disclaimer">
+          Academic redesign concept for MIS 481. Not the official website of, or affiliated with, Brickyard Cages.
+        </p>
+        <p>Play Hard. Train Smart.</p>
       </div>
-      <div>
-        <h2>Hours</h2>
-        <p>Mon: 12pm&ndash;7pm</p>
-        <p>Tue&ndash;Fri: 12pm&ndash;8pm</p>
-        <p>Sat&ndash;Sun: 10am&ndash;5pm</p>
-      </div>
-      <div>
-        <h2>Quick links</h2>
-        <a href="services.html">Lessons &amp; Camps</a>
-        <a href="shop.html">Pro Shop</a>
-        <a href="book.html">Book a Cage</a>
-        <a href="index.html">About this project</a>
-      </div>
-    </div>
-    <div class="footer-bottom container">
-      <span>Academic redesign concept for MIS 481. Not affiliated with The Brickyard Cages.</span>
-      <span>&copy; <span id="year"></span> MIS 481 Project 2 Team</span>
+
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>
