@@ -4,7 +4,7 @@ Academic redesign concept of [The Brickyard Cages](https://www.brickyardcages.co
 
 For our MIS 481 final project, we redesigned the website for [The Brickyard Cages](https://www.brickyardcages.com/), an indoor batting cage facility in San Diego. This is a class project and isn't connected to the real business. No real bookings, payments or personal info are collected.
 
-**Live site:** (add Netlify URL)
+**Live site:** https://mis481finalprojectteam6.netlify.app
 **Design reference:** our team's Figma Make prototype
 **Colors:** navy, maroon, yellow, baby blue and white
 
