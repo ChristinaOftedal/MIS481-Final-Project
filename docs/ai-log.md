@@ -1,8 +1,5 @@
 # AI Usage Log
 
-
-
-
 AI Use Log: Brickyard Cages Redesign
 
 Our team used two AI tools, Claude (Anthropic) and Figma Make, to plan, design and learn while we built the Brickyard Cages website redesign between November and December 2026. Each team member reviewed, tested and committed their own work.
@@ -16,3 +13,4 @@ Building pages: Team members used Claude as a step-by-step tutor while building 
 Git and GitHub: We also asked Claude to explain Git when we got stuck, including branches, pull requests, merging updates from the main branch, and undoing accidental changes.
 
 Reflection: We used AI as a planning aid and a tutor. It helped us learn and develop HTML, CSS, JavaScript and Git one step at a time. We checked AI output in the browser and on different screen sizes, changed what didn't fit our design, and fixed suggestions that didn't work at first. This taught us to review AI output carefully, and each of us can explain the code we submitted.
+
