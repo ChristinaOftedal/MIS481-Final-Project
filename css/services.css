@@ -705,6 +705,59 @@
     color: #b8c0d0;
     padding: 5rem 0 2rem;
 }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+  }
+
+  .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      margin: 5px 0;
+      background: var(--white);
+      border-radius: 2px;
+  }
+
+    @media (max-width: 1280px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        .site-nav {
+            display: none;
+            position: absolute;
+            top: 84px;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            gap: 0;
+            background: var(--navy);
+            padding: 1rem 1.25rem 1.5rem;
+        }
+
+        .site-nav.open {
+            display: flex;
+        }
+
+        .site-nav a {
+            width: 100%;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .site-nav a.active {
+            border-bottom-color: var(--yellow);
+        }
+
+        .site-nav a.btn {
+            margin-top: 1rem;
+            text-align: center;
+        }
+    }
+
 
 /* 4 columns; first one is wider for the logo */
 .footer-grid {
