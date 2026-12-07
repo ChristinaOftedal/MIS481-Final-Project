@@ -11,7 +11,24 @@
    - Automatic subtotal and total
    ========================================================== */
 
-const PRODUCTS = [
+// ===== HEADER MOBILE MENU + FOOTER YEAR (same as home.js) =====
+
+  const menuBtn = document.getElementById("menu-toggle");
+  const siteNav = document.getElementById("site-nav");
+
+  if (menuBtn && siteNav) {
+    menuBtn.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  const yearEl = document.getElementById("year");
+
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+   const PRODUCTS = [
   {
     id: 1,
     name: "Marucci CATX2 Connect",
