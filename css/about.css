@@ -1,13 +1,29 @@
-/* about.css - The Dugout page (Christina) */
+/* about.css - about page */
+/* header/footer styles come from home.css */
 
+:root {
+  /* team colors */
+  --color-maroon: #7a1f2b;
+  --color-maroon-dark: #5f1620;
+  --color-navy: #0f2340;
+  --color-baby-blue: #89cff0;
+  --color-baby-blue-light: #eaf5fc;
+  --color-white: #ffffff;
+  --color-black: #111111;
+  --color-gray: #4a4a4a;
+  --color-line: #d6e2ea;
+  --radius: 8px;
+}
+
+/* used by about.js to hide FAQ answers */
 .hidden { display: none; }
 
-/* Navy banner */
+/* banner */
 .page-hero { background: var(--color-navy); color: var(--color-white); padding: 80px 0 70px; }
 .page-hero h1 { font-size: clamp(40px, 6vw, 68px); text-transform: uppercase; }
 .page-hero p { color: #c9d3e0; font-size: 17px; margin-top: 16px; }
 
-/* Labels, sections, titles */
+/* labels, sections, headings */
 .eyebrow { display: inline-block; color: var(--color-maroon); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
 .page-hero .eyebrow { color: var(--color-baby-blue); }
 .section { padding: 80px 0; }
@@ -15,18 +31,18 @@
 .section-title { font-size: clamp(32px, 4vw, 46px); color: var(--color-navy); text-transform: uppercase; margin-bottom: 24px; }
 .text-link { color: var(--color-maroon); font-weight: 700; }
 
-/* Story */
+/* story */
 .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
 .story-image { width: 100%; height: 420px; object-fit: cover; border-radius: var(--radius); }
 .story-grid p { color: var(--color-gray); line-height: 1.75; margin-bottom: 14px; }
 
-/* Stats band */
+/* stats */
 .stats-band { background: var(--color-maroon); color: var(--color-white); padding: 44px 0; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 20px; }
 .stat strong { display: block; font: 700 40px var(--font-heading); color: var(--color-baby-blue); }
 .stat span { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
 
-/* Coaches */
+/* coaches */
 .coach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .card { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius); padding: 26px; }
 .card h3 { font-size: 22px; color: var(--color-navy); text-transform: uppercase; }
@@ -34,35 +50,65 @@
 .card p { color: var(--color-gray); line-height: 1.65; }
 .sample-note { color: var(--color-gray); font-size: 13px; font-style: italic; margin-top: 16px; }
 
-/* Gallery */
+/* gallery */
 .gallery { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px; }
 .gallery img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); }
 
 /* FAQ */
 .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; }
-.faq-item { border-bottom: 1px solid var(--color-line); }
+
+/* booking box under the FAQ heading */
+.faq-cta {
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-top: 32px;
+}
+.faq-cta h3 { font-size: 24px; margin-bottom: 8px; }
+.faq-cta p { color: #c9d3e0; margin-bottom: 18px; }
+
+.faq-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
 .faq-question {
   width: 100%;
-  text-align: left;
-  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  font: inherit;
   font-size: 16px;
   font-weight: 700;
   color: var(--color-navy);
-  display: flex;
-  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
 }
-.faq-question::after { content: "+"; color: var(--color-maroon); font-size: 20px; }
-.faq-question[aria-expanded="true"]::after { content: "\2212"; }
-.faq-answer { color: var(--color-gray); line-height: 1.7; padding-bottom: 18px; }
 
-/* Tablet */
+.faq-question:hover { background: #f5f8fb; }
+
+/* + when closed, - when open */
+.faq-question::after { content: "+"; color: var(--color-maroon); font-size: 22px; line-height: 1; }
+.faq-question[aria-expanded="true"]::after { content: "\2212"; }
+
+.faq-answer { padding: 0 20px 18px; color: var(--color-gray); line-height: 1.7; }
+
+/* tablet */
 @media (max-width: 900px) {
   .story-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
   .coach-grid { grid-template-columns: 1fr 1fr; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* Phone */
+/* phone */
 @media (max-width: 600px) {
   .section { padding: 56px 0; }
   .coach-grid, .gallery { grid-template-columns: 1fr; }

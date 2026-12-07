@@ -7,6 +7,22 @@
     --gray: #5a6475;
     --font-heading: 'Oswald', sans-serif;
     --font-body: 'Inter', sans-serif;
+
+    /* Booking-page compatibility variables */
+    --color-maroon: var(--maroon);
+    --color-maroon-dark: #561d24;
+    --color-navy: var(--navy);
+    --color-baby-blue: var(--yellow);
+    --color-baby-blue-light: var(--cream);
+    --color-white: var(--white);
+    --color-black: #111111;
+    --color-gray: var(--gray);
+    --color-line: #d9d6d0;
+
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --radius: 8px;
 }
 
 *,

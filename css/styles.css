@@ -148,56 +148,7 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.1; }
    .form-error     - small red text for error messages */
 
 /* ---------- FOOTER (done) ---------- */
-.site-footer { background: var(--color-navy); color: #fff; padding: 56px 0 0; }
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 32px;
-  padding-bottom: 40px;
-}
-.site-footer h2 {
-  color: var(--color-baby-blue);
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-.footer-grid p,
-.footer-grid a { display: block; color: #a9b5c4; font-size: 14px; line-height: 1.7; margin-bottom: 6px; }
-.footer-grid a:hover { color: #fff; }
-.footer-grid .logo { display: inline-flex; flex-direction: column; color: #fff; margin-bottom: 12px; }
-.footer-bottom {
-  border-top: 1px solid #2b3b54;
-  padding: 18px 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  color: #93a1b3;
-  font-size: 12px;
-}
 
-/* ==========================================================
-   PAGE SECTIONS - each owner styles ONLY their own page here
-   ========================================================== */
-
-/* ---------- PAGE: index.html - project overview (Role 1) ---------- */
-/* TODO (Role 1): style the before/after comparison and the problems list */
-
-/* ---------- PAGE: home.html (Role 3) ---------- */
-/* TODO (Role 3): hero (photo background with dark navy overlay), hours card,
-   service cards, maroon call-to-action band */
-
-/* ---------- PAGE: about.html - The Dugout (Role 2) ---------- */
-/* TODO (Role 2): story section (photo + text side by side), stats band,
-   coach cards, photo gallery, FAQ accordion */
-
-/* ---------- PAGE: services.html - Lessons & Camps (Role 4, camp cards Role 1) ---------- */
-/* TODO (Role 4): rate cards, lesson cards, price calculator box
-   TODO (Role 1): camp cards and the filter bar */
-
-/* ---------- PAGE: shop.html - Pro Shop (Role 2) ---------- */
-/* TODO (Role 2): category buttons, product cards, cart counter. Keep it simple. */
 
 /* ---------- PAGE: book.html - Book & Contact (Role 5) ---------- */
 /* TODO (Role 5): booking form card, error styles, confirmation message,
